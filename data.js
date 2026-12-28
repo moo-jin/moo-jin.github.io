@@ -20,7 +20,7 @@ const projects = [
       "Illustration of tokens grouped into blocks"
     ],
     "stack": "Fast-dLLM v2 · AdaBlock · GSM8K",
-    "page": 2,
+    "page": 5,
     "summary": [
       "한 번에 생성할 토큰 수를 문장 경계에 맞춰 바꾸면 정답률과 처리 시간이 어떻게 달라지는지 비교했습니다.",
       "I tested how adjusting block size at sentence boundaries affects accuracy and decoding time."
@@ -73,7 +73,7 @@ const projects = [
     ],
     "subtitle": "Isaac Lab data collection and vision-language-action evaluation",
     "stack": "Isaac Lab · OpenVLA-7B · Isaac Sim",
-    "page": 3,
+    "page": 6,
     "image": "peg-insertion.png",
     "alt": [
       "로봇 팔이 핀을 구멍에 맞추는 시뮬레이션",
@@ -133,7 +133,7 @@ const projects = [
     ],
     "subtitle": "Embodied AI System for LLM-Guided Cube Delivery",
     "image": "ee405-robot.png",
-    "page": 4,
+    "page": 3,
     "alt": [
       "녹색 로봇이 큐브를 옮기는 장면",
       "A mobile robot moving a cube"
@@ -214,7 +214,7 @@ const projects = [
       "Stage-controlled diffusion"
     ],
     "subtitle": "Stage-Controlled Conditional Diffusion for Character Evolution Generation",
-    "page": 5,
+    "page": 4,
     "stack": "SDXL · LoRA · Stage embedding",
     "image": "stages.png",
     "alt": [
@@ -250,7 +250,7 @@ const projects = [
       "Language bias in LLM judges"
     ],
     "subtitle": "Quantifying Linguistic Bias in LLM-as-a-Judge via Preference Accuracy and Attention Analysis",
-    "page": 5,
+    "page": 4,
     "stack": "HelpSteer 3 · LLM-as-a-Judge · Attention",
     "image": "language.png",
     "alt": [
@@ -286,7 +286,7 @@ const projects = [
       "Zero-shot facial expression recognition"
     ],
     "subtitle": "Improving Zero-Shot Facial Expression Recognition by Integrating Exp-CLIP with CoCoOp",
-    "page": 5,
+    "page": 4,
     "stack": "Exp-CLIP · CoCoOp · PyTorch",
     "image": "expressions.png",
     "alt": [

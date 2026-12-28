@@ -26,6 +26,7 @@ function card(p){
 function render(){
   document.documentElement.lang=en?'en':'ko'
   labels.forEach(el=>el.textContent=en?el.dataset.en:el.dataset.ko)
+  document.querySelectorAll('[data-ep]').forEach(a=>a.href='epersona/'+(en?'?lang=en':'')+(a.classList.contains('btn')||a.classList.contains('spotlight')?'#demo':''))
   $('#name').innerHTML=tr('신무진 <span>Mujin Shin</span>','Mujin Shin <span>신무진</span>')
   $('#lang').textContent=tr('EN','KO')
   $('#lang').setAttribute('aria-label',tr('English','한국어'))
@@ -44,7 +45,7 @@ function media(p){
   return `<figure class="figure"><a href="${p.image}" target="_blank" rel="noopener"><img src="${p.image}" alt="${t(p.alt)}"></a><figcaption>${t(p.credit)}</figcaption></figure>`
 }
 function show(p){
-  const pdf=`Mujin-Shin-Portfolio.pdf?v=hpd1#page=${p.page}`
+  const pdf=`Mujin-Shin-Portfolio.pdf?v=agents1#page=${p.page}`
   const github=p.github?link(p.github,svg('git')+'GitHub')+link(p.github+'/blob/main/bd3lm/adablock_analyze.py',tr('분석 코드','Analysis code')):''
   $('article').innerHTML=`<div class="metadata"><b>${p.org}</b><span>${t(p.date)}</span></div>
     <h2 id="detail">${t(p.name)}</h2><p class="subtitle" lang="en">${p.subtitle}</p>
@@ -82,6 +83,7 @@ $('dialog').addEventListener('click',e=>{if(e.target!==e.currentTarget)return;co
 render()
 function route(){
  const id=location.hash.slice(1)
+ if(id==='Epersona'||id==='e-persona')$('#epersona').scrollIntoView()
  const el=id==='robotics'?'rirolab-vla':id
  const target=projects.find(p=>p.id===el)
  if($('dialog').open&&(!target||id==='robotics'))$('dialog').close()
@@ -100,48 +102,3 @@ $('dialog').addEventListener('close',()=>{
 })
 window.addEventListener('hashchange',route)
 route()
-
-// Project a sampled surface with a separate, fine grid behind it.
-const canvas=$('#terrain'),g=canvas.getContext('2d')
-function draw(){
-  const w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(3,devicePixelRatio*1.5)
-  if(!w||!h)return
-  canvas.width=w*scale;canvas.height=h*scale
-  g.scale(w*scale/650,h*scale/350)
-  const path=(points,color,weight=1)=>{
-    g.beginPath()
-    for(let i=0;i<points.length;i++)g.lineTo(...points[i])
-    g.strokeStyle=color;g.lineWidth=weight;g.stroke()
-  }
-  for(let i=0;i<650;i+=16)for(let j=0;j<350;j+=16){
-    g.fillStyle='rgba(52,124,104,.23)';g.fillRect(i,j,1.28,1.28)
-  }
-  for(const [x,y] of [[64,80],[560,32],[592,256],[128,288]]){
-    path([[x-4,y],[x+4,y]],'#658c80');path([[x,y-4],[x,y+4]],'#658c80')
-  }
-  function project(u,v){
-    const z=1.25*Math.exp(-3.8*(u-.34)**2-4.1*(v+.1)**2)+.68*Math.exp(-6*(u+.53)**2-5*(v-.06)**2)-.44*Math.exp(-4*(u+.02)**2-4*(v-.33)**2)+.13*Math.sin(5*u+v*3)
-    return [330+u*227-v*86,225+v*64+u*19-z*161,z]
-  }
-  for(let j=0;j<=65;j++){
-    const v=j/32.5-1
-    const line=[]
-    for(let i=0;i<=138;i++){
-      const u=i/69-1
-      const [x,y,z]=project(u,v)
-      line.push([x,y])
-      if(i%3===0&&j>0){const [x0,y0]=project(u,v-1/32.5);path([[x0,y0],[x,y]],'rgba(0,107,83,.20)',.63)}
-      const k=Math.max(0,Math.min(1,(z+.2)*.77))
-      g.fillStyle=`rgba(${Math.round(15+22*(1-k))},${Math.round(99+58*(1-k))},${Math.round(81+54*(1-k))},${.46+.42*k})`
-      g.beginPath();g.arc(x,y,.85+.5*k,0,Math.PI*2);g.fill()
-    }
-    path(line,`rgba(9,130,102,${.32+.31*(j/65)})`,.8)
-  }
-  for(const [u,v] of [[.42,-.1],[-.56,.04],[.1,.63]]){
-    const [x,y]=project(u,v)
-    g.setLineDash([3,5]);path([[x,y],[x,225+v*64+u*19]],'#328d79',.85);g.setLineDash([])
-    g.beginPath();g.arc(x,y,4.2,0,Math.PI*2);g.fillStyle='#00533f';g.fill();g.strokeStyle='white';g.lineWidth=1.5;g.stroke()
-  }
-}
-new ResizeObserver(draw).observe(canvas)
-draw()
