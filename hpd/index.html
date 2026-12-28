@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hysteresis Parallel Decoding for Diffusion Large Language Models | AAAI 2027</title>
+<meta name="description" content="How Hysteresis Parallel Decoding selects tokens to reveal together in diffusion language models. Accepted at AAAI 2027.">
+<meta property="og:title" content="Hysteresis Parallel Decoding for Diffusion Large Language Models">
+<meta property="og:description" content="AAAI 2027 · Sehyung Kim, Mujin Shin, Sanghyeok Lee, Jihwan Park, Sung-Sik Cho, Sungwook Choi, Hyunwoo J. Kim">
+<meta property="og:url" content="https://moo-jin.github.io/hpd/">
+<meta name="citation_title" content="Hysteresis Parallel Decoding for Diffusion Large Language Models">
+<meta name="citation_author" content="Sehyung Kim">
+<meta name="citation_author" content="Mujin Shin">
+<meta name="citation_author" content="Sanghyeok Lee">
+<meta name="citation_author" content="Jihwan Park">
+<meta name="citation_author" content="Sung-Sik Cho">
+<meta name="citation_author" content="Sungwook Choi">
+<meta name="citation_author" content="Hyunwoo J. Kim">
+<meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
+<link rel="canonical" href="https://moo-jin.github.io/hpd/">
+<link rel="icon" href="../mark.svg">
+<link rel="preload" href="../pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="paper.css">
+<script src="paper.js" defer></script>
+</head>
+<body>
+<header><nav><a class="brand" href="../#publications"><img src="../mark.svg" width="30" alt="">Mujin Shin</a><a href="#method" data-ko="연구 방법">Method</a><a href="#citation" data-ko="인용">Citation</a><button id="lang">한국어</button></nav></header>
+<main>
+<div class="intro">
+<p class="kicker">AAAI 2027 <span data-ko="채택">Accepted</span></p>
+<h1 lang="en"><em>Hysteresis Parallel Decoding</em> for Diffusion Large Language Models</h1>
+<p class="authors" lang="en"><span>Sehyung Kim</span>, <a href="../#publications">Mujin Shin</a>, <span>Sanghyeok Lee</span>, <span>Jihwan Park</span>, <span>Sung-Sik Cho</span>, <span>Sungwook Choi</span>, <span>Hyunwoo J. Kim</span></p>
+<div class="links"><a class="primary" href="#demo" data-ko="디코딩 예시">Explore decoding</a><a href="https://jihwanp.github.io/publication/2027-hysteresis-parallel-decoding" target="_blank" rel="noopener" data-ko="공동저자 논문 정보">Coauthor’s record</a><a href="hpd.bib" download>BibTeX</a></div>
+</div>
+<section id="demo">
+<div class="demohead"><h2 data-ko="한 번에 어떤 토큰을 확정할 수 있을까?">Which tokens can we reveal together?</h2>
+<div role="group" aria-label="Decoding rule" class="toggle"><button id="single" aria-pressed="false" data-ko="단일 임계값">Single threshold</button><button id="hpd" aria-pressed="true">HPD</button></div></div>
+<p class="tag" data-ko="설명용 예시 · 한 번의 디코딩 단계">Illustrative example · One decoding step</p>
+<div class="diagram">
+<svg viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true">
+<g fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.7">
+<path d="M150 82 C150 -22 550 -22 550 82" stroke-dasharray="4 4"/>
+<g class="extra"><path d="M150 82 C150 30 350 30 350 82 M350 82 C350 30 550 30 550 82"/>
+<path d="M150 82 C150 3 450 3 450 82 M350 82 C350 51 450 51 450 82 M450 82 C450 51 550 51 550 82"/></g>
+</g></svg>
+<div class="tokens" lang="en"><div class=""><b>Small</b><small>.36</small></div><div class="anchor"><b>robots</b><small>.97</small></div><div class=""><b>can</b><small>.71</small></div><div class="added"><b>learn</b><small>.87</small></div><div class="added"><b>new</b><small>.78</small></div><div class="anchor"><b>skills</b><small>.94</small></div></div>
+</div>
+<div class="legend"><span data-ko="높은 신뢰도">Anchor</span><span class="extra" data-ko="추가 확정">Linked candidate</span><span data-ko="확정 보류">Still masked</span></div>
+<p class="explainer" aria-live="polite"></p>
+</section>
+<section id="method">
+<h2 data-ko="디코딩 단계를 줄이는 방법">How HPD reduces decoding steps</h2>
+<p data-ko="확산 언어 모델은 가려진 여러 위치의 토큰을 한꺼번에 예측합니다. 하나의 신뢰도 기준만 쓰면 이미 정답을 예측한 위치도 기준에 조금 못 미쳐 다음 단계까지 기다릴 수 있습니다.">A diffusion language model predicts tokens at several masked positions at once. A prediction can already match the final answer and still fall just below the confidence threshold. The model then spends another step predicting the same token.</p>
+<h3 data-ko="두 임계값으로 후보 나누기">Separate anchors from candidates</h3>
+<p data-ko="높은 임계값을 넘긴 토큰은 먼저 확정합니다. 두 임계값 사이에 있는 토큰은 함께 확정할 후보로 남깁니다. 낮은 임계값에도 미치지 못한 토큰은 다음 단계에서 다시 예측합니다.">HPD starts with high-confidence tokens called anchors. Predictions between the two thresholds become candidates. Those below the lower threshold stay masked.</p>
+<h3 data-ko="토큰끼리 미치는 영향 확인하기">Check how predictions affect each other</h3>
+<p data-ko="한 토큰을 공개하면 다른 위치의 예측이 바뀔 수 있습니다. HPD는 이 영향을 추정한 뒤 신뢰도가 높은 후보부터 살펴봅니다. 이미 선택한 모든 토큰과의 간섭이 허용 범위 안에 있을 때만 후보를 추가합니다.">Revealing one token can change the prediction at another position. HPD estimates that interference and checks candidates in descending order of confidence. It adds a candidate only if its estimated interference with every token already selected is small enough.</p>
+<p data-ko="이렇게 선택한 토큰은 같은 단계에서 함께 확정할 수 있습니다. 위 예시의 숫자와 문장은 이 과정을 설명하기 위해 만든 값입니다.">The model can then reveal the selected tokens in one step. The example uses a fictional sentence and scores to illustrate the selection rule.</p>
+</section>
+<section id="citation"><h2 data-ko="인용 정보">Citation</h2>
+<p data-ko="AAAI 2027 채택 논문입니다. 아래 인용 정보는 학회 논문집 발행 전 기준입니다.">Accepted at AAAI 2027. This citation reflects the acceptance record ahead of the conference proceedings.</p>
+<div class="bib"><div><strong>BibTeX</strong><button id="copy" data-ko="복사">Copy</button><a href="hpd.bib" download data-ko="다운로드">Download</a></div>
+<pre>@inproceedings{kim2027hysteresis,
+  title = {Hysteresis Parallel Decoding for Diffusion Large Language Models},
+  author = {Sehyung Kim and Mujin Shin and Sanghyeok Lee and Jihwan Park and Sung-Sik Cho and Sungwook Choi and Hyunwoo J. Kim},
+  booktitle = {AAAI Conference on Artificial Intelligence},
+  year = {2027},
+  note = {Accepted},
+  url = {https://moo-jin.github.io/hpd/}
+}</pre></div></section>
+</main>
+<footer><a href="../#publications">Mujin Shin</a><a href="https://jihwanp.github.io/publication/2027-hysteresis-parallel-decoding" target="_blank" rel="noopener" data-ko="공동저자 Jihwan Park의 논문 정보">Publication record by Jihwan Park</a></footer>
+</body></html>

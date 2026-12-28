@@ -6,8 +6,8 @@ const projects = [
     "lab": "https://mlv.kaist.ac.kr/",
     "advisor": "Hyunwoo J. Kim",
     "date": [
-      "2026.01 – 현재",
-      "Jan 2026 – Present"
+      "2026.01 – 2026.03",
+      "Jan – Mar 2026"
     ],
     "name": [
       "Block Diffusion LLM",
