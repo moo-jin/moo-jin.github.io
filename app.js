@@ -45,7 +45,7 @@ function media(p){
   return `<figure class="figure"><a href="${p.image}" target="_blank" rel="noopener"><img src="${p.image}" alt="${t(p.alt)}"></a><figcaption>${t(p.credit)}</figcaption></figure>`
 }
 function show(p){
-  const pdf=`Mujin-Shin-Portfolio.pdf?v=cv2026b#page=${p.page}`
+  const pdf=`Mujin-Shin-Portfolio.pdf?v=cv2026c#page=${p.page}`
   const github=p.github?link(p.github,svg('git')+'GitHub')+link(p.github+'/blob/main/bd3lm/adablock_analyze.py',tr('분석 코드','Analysis code')):''
   $('article').innerHTML=`<div class="metadata"><b>${p.org}</b><span>${t(p.date)}</span></div>
     <h2 id="detail">${t(p.name)}</h2><p class="subtitle" lang="en">${p.subtitle}</p>
