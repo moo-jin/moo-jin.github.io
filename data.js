@@ -19,12 +19,12 @@ const projects = [
     "stack": "Fast-dLLM v2 · AdaBlock · GSM8K",
     "page": 5,
     "summary": [
-      "토큰의 예측 신뢰도와 문장부호로 블록 길이를 조절했습니다. GSM8K 60문항 중 고정 길이 방식과 같은 54개를 맞혔고, 문항당 평균 1초가 더 걸렸습니다.",
-      "I used token confidence and punctuation to set block boundaries. This matched the 32-token baseline on GSM8K (54/60) and took one extra second per question."
+      "확산 언어 모델이 한 번에 생성할 토큰 수를 문장부호에 맞춰 조절하면 글을 더 빨리 생성할 수 있을지 실험했습니다. 고정 길이 방식과 정답 수는 같았지만, 문제당 평균 1초가 더 걸렸습니다.",
+      "I tested whether a diffusion language model could generate text faster by ending token blocks at punctuation. Accuracy stayed the same, but each problem took one second longer on average."
     ],
     "work": [
-      "고정 길이 블록은 문장을 중간에서 끊기도 합니다. Fast-dLLM v2 7B에서 토큰의 예측 신뢰도를 먼저 살피고 마침표, 쉼표, 줄바꿈을 기준으로 경계를 고르는 방식을 실험했습니다. 32토큰 안에 경계가 없으면 블록 길이를 그대로 유지했습니다.",
-      "Fixed-length blocks can split a sentence mid-thought. In an individual study with Fast-dLLM v2 7B, I used token confidence to select boundaries at periods, commas and line breaks, retaining the full 32 tokens when no boundary was found."
+      "확산 언어 모델은 여러 토큰을 한 블록으로 묶어 병렬로 생성합니다. 블록 길이가 고정돼 있으면 문장 중간에서 블록이 끝나 다음 단어를 예측할 수 있어도 앞 블록이 완성될 때까지 기다려야 합니다. Fast-dLLM v2 7B에서 토큰별 예측 신뢰도를 바탕으로 마침표, 쉼표, 줄바꿈에서 블록을 끝내도록 했습니다. 적절한 경계가 없으면 기존의 32토큰을 유지했습니다.",
+      "Fast-dLLM v2 7B generates several tokens in parallel within a block. A fixed block can end mid-sentence, forcing the model to wait before generating a word it can already predict. I used token confidence to choose where to end each block at a period, comma or line break. If no suitable boundary appeared, I kept the full 32 tokens."
     ],
     "result": [
       "GSM8K 60문항에서 두 방식 모두 54개를 맞혔습니다. 경계를 탐색한 방식은 한 문제당 평균 1초가 더 걸렸고, 3.14의 소수점을 문장 끝으로 오인하는 사례가 있었습니다.",
@@ -65,8 +65,8 @@ const projects = [
       "Aug – Dec 2025"
     ],
     "name": [
-      "Isaac Lab 기반 VLA 파이프라인",
-      "Isaac Lab Pipeline for VLA Models"
+      "Isaac Lab 기반 VLA 정밀 조작 평가",
+      "Isaac Lab Pipeline for Evaluating Precision Manipulation"
     ],
     "subtitle": "Isaac Lab data collection and vision-language-action evaluation",
     "stack": "Isaac Lab · OpenVLA-7B · Isaac Sim",
@@ -77,16 +77,16 @@ const projects = [
       "A simulated gripper aligning a peg with a hole"
     ],
     "summary": [
-      "Isaac Lab에서 핀 삽입 시연 50개를 수집하고 OpenVLA-7B를 미세 조정하는 파이프라인을 구축했습니다. 접촉 센서로 로봇이 핀을 구멍 가장자리에 밀어 정렬하는 경우를 구분했습니다.",
-      "I built an Isaac Lab pipeline to collect 50 peg-insertion demonstrations and fine-tune OpenVLA-7B. Contact sensors revealed when the robot used the rim to guide the peg."
+      "로봇이 핀을 구멍에 정확히 맞춰 넣는지 평가하는 파이프라인을 구축했습니다. 핀이 어긋나도 가장자리를 따라 미끄러져 들어가면 성공으로 집계되는 문제를 발견했습니다.",
+      "I built a pipeline to test whether a robot could align a peg with a hole before insertion. The test also counted misaligned pegs that slid into place along the rim as successes."
     ],
     "work": [
-      "Isaac Lab에서 로봇의 시연을 수집하고 VLA 모델의 학습과 평가를 연결했습니다. 시연 50개로 OpenVLA-7B를 미세 조정한 뒤 카메라가 작업대 전체를 보여 줄 때와 핀 주변을 확대해 보여 줄 때를 비교했습니다.",
-      "I built an Isaac Lab data collection pipeline and ran VLA evaluations. With OpenVLA-7B fine-tuned on 50 demonstrations, we compared a full workbench view with a magnified crop around the peg."
+      "Isaac Lab에서 강화학습으로 훈련한 로봇의 핀 삽입 시연 50개를 수집하고, 이 데이터로 OpenVLA-7B를 미세 조정했습니다. 작업대 전체를 보여 줄 때와 핀 주변을 확대했을 때의 삽입 성공률을 비교했습니다.",
+      "I collected 50 peg-insertion demonstrations from a robot policy trained with reinforcement learning in Isaac Lab. I used them to fine-tune OpenVLA-7B and compared insertion success rates with a full view of the workbench and a close-up of the peg."
     ],
     "result": [
-      "전체 화면에서는 삽입 성공률이 0%였고, 확대 화면에서도 10% 미만이었습니다. 후속 실험에서는 가장자리에 핀을 대고 밀어 넣는 동작을 확인했습니다. 접촉 센서를 추가하고 접촉력을 줄이도록 학습 조건을 조정해 핀을 먼저 정렬하는 시연을 더 많이 수집했습니다.",
-      "Insertion success was 0% with the full image and below 10% with the crop. In follow-up work, I found that some successful trials relied on sliding along the rim. I added contact sensing and adjusted the training objective to collect more demonstrations that aligned the peg first."
+      "전체 화면에서는 삽입 성공률이 0%였고, 확대 화면에서도 10% 미만이었습니다. 시연 영상을 검토해 보니 로봇이 핀을 미리 정렬하지 않고 구멍 가장자리에 눌러 넣는 경우도 있었습니다. 접촉 센서를 추가하고 접촉력이 클수록 보상을 낮춰 시연용 정책을 다시 학습시켰습니다. 그 결과 삽입 전에 핀을 정렬하는 시연을 더 많이 수집할 수 있었습니다.",
+      "Insertion success was 0% with the full view and below 10% with the close-up. Reviewing the demonstrations, I found that the robot sometimes pushed the peg against the rim to guide it into the hole. I added contact sensors and retrained the demonstration policy with a penalty for contact force. This produced more demonstrations in which the robot aligned the peg before insertion."
     ],
     "credit": [
       "RIRO Lab · 2025년 8월 31일 미팅 자료",

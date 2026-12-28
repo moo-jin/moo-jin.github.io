@@ -1,6 +1,6 @@
 # Mujin Shin · 신무진
 
-[Homepage](https://moo-jin.github.io/) · [CV (English)](https://moo-jin.github.io/Mujin-Shin-CV.pdf?v=research3) · [Portfolio PDF (Korean)](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c) · [GitHub](https://github.com/moo-jin)
+[Homepage](https://moo-jin.github.io/) · [CV (English)](https://moo-jin.github.io/Mujin-Shin-CV.pdf?v=research4) · [Portfolio PDF (Korean)](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c) · [GitHub](https://github.com/moo-jin)
 
 KAIST · Electrical Engineering and Computer Science, double major
 Research interests · AI Agent, Efficient ML, VLA
@@ -26,15 +26,15 @@ AAAI 2027 · Accepted · Second author · [Coauthor’s record](https://jihwanp.
 
 Jan – Mar 2026
 
-I used token confidence and punctuation to set block boundaries. This matched the 32-token baseline on GSM8K (54/60) and took one extra second per question.
+I tested whether a diffusion language model could generate text faster by ending token blocks at punctuation. Accuracy stayed the same, but each problem took one second longer on average.
 
 [Research code](https://github.com/moo-jin/block-diffusion-llm) · [Portfolio, page 5](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=5)
 
-### [RIRO Lab · Isaac Lab Pipeline for VLA Models](https://moo-jin.github.io/#rirolab-vla)
+### [RIRO Lab · Isaac Lab Pipeline for Evaluating Precision Manipulation](https://moo-jin.github.io/#rirolab-vla)
 
 Aug – Dec 2025
 
-I built an Isaac Lab pipeline to collect 50 peg-insertion demonstrations and fine-tune OpenVLA-7B. Contact sensors revealed when the robot used the rim to guide the peg.
+I built a pipeline to test whether a robot could align a peg with a hole before insertion. The test also counted misaligned pegs that slid into place along the rim as successes. I retrained the demonstration policy with a penalty for contact force.
 
 [Portfolio, page 6](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=6)
 
