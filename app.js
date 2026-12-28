@@ -1,79 +1,105 @@
 const $=s=>document.querySelector(s)
-const url=p=>'https://github.com/moo-jin/'+p.id
 const svg=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`
-const lock=p=>p.research?`<span class="lock">${svg("file")}연구 기록</span>`:''
-const tags=p=>p.stack.split(' · ').slice(0,3).map(x=>`<span>${x}</span>`).join('')
 const link=(href,title,main=false)=>`<a class="btn ${main?'primary':''}" target="_blank" rel="noopener" href="${href}">${title}</a>`
-const other={
-  'block-diffusion-llm':[['https://github.com/moo-jin/block-diffusion-llm/blob/main/results/gsm8k.csv','실험 결과'],['Mujin-Shin-Portfolio.pdf#page=2','연구 요약 PDF']],
-  Epersona:[['https://e-persona-research.lanollab.chatgpt.site','프로젝트 홈페이지'],['https://github.com/moo-jin/Epersona/commit/88470fe0','기업 위키 구현']],
-  ProMetaR:[['https://github.com/mlvlab/ProMetaR','원본 저장소']],
-  'RAG-project':[['https://github.com/moo-jin/RAG-project/commit/2ee228ba','기여 내역']]
+const arrow='<span class="arrow" aria-hidden="true">↗</span>'
+const labels=[...document.querySelectorAll('[data-en]')]
+labels.forEach(el=>el.dataset.ko=el.textContent)
+let en=localStorage.getItem('language')==='en'
+const t=s=>Array.isArray(s)?s[Number(en)]:s
+const tr=(ko,eng)=>en?eng:ko
+function scene(p,i){
+  const [,asset,alt]=p.scenes[i]
+  if(p.org==='EE405')return `<span class="shot ${asset}"><img src="${p.image}" alt="${t(alt)}"></span>`
+  return `<img class="experiment" src="${asset}" alt="${i?t(alt):t(p.alt)}">`
 }
-function frame(p,i=0) {
-  const [label,asset,alt]=p.scenes[i]
-  if(p.id==='ee405-cube-delivery') return `<span class="shot ${asset}"><img src="${p.image}" alt="${i===3?p.alt:alt}"></span>`
-  return `<img class="experiment ${i===1?'trial':''}" src="${asset}" alt="${i===0?p.alt:alt}">`
+function cover(p){
+  return `<div class="cover">${p.scenes?scene(p,p.org==='EE405'?3:0):`<img src="${p.image}" alt="${t(p.alt)}">`}</div>`
 }
-function roboticsGallery(p) {
-  const start=p.id==='ee405-cube-delivery'?3:0
-  return `<figure class="gallery">
-    <div class="scene">${frame(p,start)}</div>
-    <div class="scene-nav" role="group" aria-label="실험 장면 선택">${p.scenes.map(([label],i)=>`<button type="button" data-scene="${i}" aria-pressed="${start===i}">${label}</button>`).join('')}</div>
-    <figcaption><span aria-live="polite">${p.scenes[start][2]}</span><small>${p.credit}</small></figcaption>
-  </figure>`
+function card(p){
+  const meta=`<div class="metadata"><b>${p.org}</b><span>${t(p.date)}</span></div>`
+  return `<button class="card" data-project="${p.id}">${cover(p)}
+    <div class="copy">${meta}<h3>${t(p.name)} ${arrow}</h3>
+    <p>${t(p.summary)}</p>
+    ${p.lab?`<div class="byline">${tr('연구 인턴','Research intern')} · ${tr('지도교수','Advisor')} ${p.advisor}</div>`:`<div class="tags">${p.stack.split(' · ').slice(0,3).map(s=>`<span>${s}</span>`).join('')}</div>`}
+    </div></button>`
 }
-const projectCard=p=>`<button class="card" data-project="${p.id}">
-<div class="cover">${p.study?frame(p,p.id==='ee405-cube-delivery'?3:0):`<img src="${p.image}" alt="">`}</div>
-<div class="metadata">${p.study?p.role:p.cat}<i></i>${p.date.slice(0,4)}${lock(p)}</div>
-<h3>${p.name}</h3><p>${p.summary}</p><div class="tags">${tags(p)}</div>${p.credit?`<span class="credit">${p.credit}</span>`:''}</button>`
-$('#featured .cards').innerHTML=projects.slice(0,3).map(projectCard).join('')
-$('.robots').innerHTML=projects.filter(p=>p.study).map(projectCard).join('')
-let active='전체'
-const filters=['전체',...new Set(projects.map(p=>p.cat)),'연구 기록']
-$('.filters').innerHTML=filters.map(name=>`<button>${name}</button>`).join('')
 function render(){
-  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===active))
-  const q=$('#q').value.trim().toLowerCase()
-  const result=projects.filter(p=>(active==='전체'||active===p.cat||(active==='연구 기록'&&p.research))&&[p.name,p.id,p.cat,p.role,p.stack,p.summary,p.work,p.keywords].join(' ').toLowerCase().includes(q))
-  $('#total').textContent=result.length
-  $('.records').innerHTML=result.map(p=>`<button class="row" data-project="${p.id}"><span class="date">${p.date}</span><span class="repo">${p.name}${lock(p)}</span><span class="desc">${p.summary}</span><span class="kind">${p.role}</span><span class="plus" aria-hidden="true">+</span></button>`).join('')||'<div class="empty">조건에 맞는 기록이 없습니다. <button id="clear">검색 초기화</button></div>'
+  document.documentElement.lang=en?'en':'ko'
+  labels.forEach(el=>el.textContent=en?el.dataset.en:el.dataset.ko)
+  $('#name').innerHTML=tr('신무진 <span>Mujin Shin</span>','Mujin Shin <span>신무진</span>')
+  $('#lang').textContent=tr('EN','KO')
+  $('#lang').setAttribute('aria-label',tr('English','한국어'))
+  $('#dismiss').setAttribute('aria-label',tr('닫기','Close'))
+  $('.cards').innerHTML=projects.filter(p=>p.lab).map(card).join('')
+  $('.course-list').innerHTML=projects.filter(p=>!p.lab).map(card).join('')
 }
-$('#q').oninput=render
+function media(p){
+  if(p.scenes){
+    const i=p.org==='EE405'?3:0
+    return `<figure class="gallery"><div class="scene">${scene(p,i)}</div>
+    <div class="scene-nav" role="group" aria-label="${tr('실험 장면 선택','Choose a scene')}">${p.scenes.map(([label],j)=>`<button type="button" data-scene="${j}" aria-pressed="${i===j}">${t(label)}</button>`).join('')}</div>
+    <figcaption><span aria-live="polite">${t(p.scenes[i][2])}</span><small>${t(p.credit)}</small></figcaption></figure>`
+  }
+  if(p.table)return `<table><caption>GSM8K · 60 ${tr('문항','questions')} · NVIDIA L4</caption><thead><tr>${p.table[Number(en)].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${p.table.slice(2).map(row=>'<tr>'+row.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')}</tbody></table>`
+  return `<figure class="figure"><a href="${p.image}" target="_blank" rel="noopener"><img src="${p.image}" alt="${t(p.alt)}"></a><figcaption>${t(p.credit)}</figcaption></figure>`
+}
 function show(p){
-  const sources=p.study?[["Mujin-Shin-Portfolio.pdf#page="+(p.id==='rirolab-vla'?3:4),svg('file')+'프로젝트 PDF'],[p.image,'원본 이미지']]:[[url(p),svg('git')+'GitHub'],...(p.path?[[url(p)+'/'+p.path,p.link]]:[]),...(other[p.id]||[])]
-  const chart=p.id==='block-diffusion-llm'?`<table><caption>GSM8K 60문항 · NVIDIA L4</caption><thead><tr><th>생성 방식</th><th>정답 수</th><th>평균 시간</th></tr></thead><tbody><tr><td>고정 32토큰</td><td>54/60</td><td>4.3초</td></tr><tr><td>AdaBlock v2</td><td>54/60</td><td>5.3초</td></tr></tbody></table>`:''
-  $('article').innerHTML=`<div class="metadata">${p.date}<i></i>${p.role}${lock(p)}</div><h2 id="detail">${p.name}</h2><p class="tech">${p.stack}</p>
-  ${p.problem?`<h4>문제</h4><p>${p.problem}</p>`:''}
-  ${p.work?`<h4>기여한 부분</h4><p>${p.work}</p>`:''}
-  <h4>${p.work?'결과':'저장소 상태'}</h4><p>${p.result}</p>${chart}
-  ${p.note?`<aside>${p.note}</aside>`:''}<div class="actions">${sources.map(([href,name],i)=>link(href,name,i===0)).join('')}</div>
-  `
-  if(p.study){
-    $('article .tech').insertAdjacentHTML('afterend',roboticsGallery(p))
+  const pdf=`Mujin-Shin-Portfolio.pdf?v=cv1#page=${p.page}`
+  const github=p.github?link(p.github,svg('git')+'GitHub')+link(p.github+'/blob/main/bd3lm/adablock_analyze.py',tr('분석 코드','Analysis code')):''
+  $('article').innerHTML=`<div class="metadata"><b>${p.org}</b><span>${t(p.date)}</span></div>
+    <h2 id="detail">${t(p.name)}</h2><p class="subtitle" lang="en">${p.subtitle}</p>
+    ${p.lab?`<a class="lab" href="${p.lab}" target="_blank" rel="noopener">${p.unit} ↗</a>`:''}
+    ${p.scenes?media(p):''}
+    <h4>${tr('담당한 작업','My work')}</h4><p>${t(p.work)}</p>
+    ${p.scenes?'':media(p)}
+    <h4>${tr('결과','Findings')}</h4><p>${t(p.result)}</p>
+    <p class="tech">${p.stack}</p><div class="actions">${link(pdf,svg('file')+tr('PDF '+p.page+'쪽','PDF · KO · p. '+p.page),true)}${github}${p.table?'':link(p.image,tr('원본 이미지','Full image'))}</div>`
+  if(p.scenes){
     const gallery=$('.gallery')
     gallery.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
-      const index=Number(btn.dataset.scene)
+      const i=Number(btn.dataset.scene)
       gallery.querySelectorAll('button').forEach(tab=>tab.setAttribute('aria-pressed',String(btn===tab)))
-      gallery.querySelector('.scene').innerHTML=frame(p,index)
+      gallery.querySelector('.scene').innerHTML=scene(p,i)
       const modal=$('dialog')
       const shift=gallery.getBoundingClientRect().top-modal.getBoundingClientRect().top-67
-      if(shift < 0)modal.scrollTop+=shift
-      gallery.querySelector('figcaption span').textContent=p.scenes[index][2]
+      if(shift<0)modal.scrollTop+=shift
+      gallery.querySelector('figcaption span').textContent=t(p.scenes[i][2])
     })
   }
   $('dialog').showModal()
   $('dialog').scrollTop=0
 }
+$('#lang').onclick=()=>{en=!en;localStorage.setItem('language',en?'en':'ko');render()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button')
-  if(b?.dataset.project)show(projects.find(p=>p.id===b.dataset.project))
-  if(b?.parentNode===$('.filters')){active=b.textContent;render()}
-  if(b?.id==='clear'){$('#q').value='';active='전체';render();$('#q').focus()}
+  if(b?.dataset.project){
+    history.pushState({previous:location.hash},'', '#'+b.dataset.project)
+    show(projects.find(p=>p.id===b.dataset.project))
+  }
   if(b?.id==='dismiss')$('dialog').close()
 })
 $('dialog').addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()})
 render()
+function route(){
+ const id=location.hash.slice(1)
+ const el=id==='robotics'?'rirolab-vla':id
+ const target=projects.find(p=>p.id===el)
+ if($('dialog').open&&(!target||id==='robotics'))$('dialog').close()
+ if(target){
+  const card=document.querySelector(`[data-project="${el}"]`)
+  card.scrollIntoView({block:'center',behavior:'instant'})
+  if(id!=='robotics')show(target)
+ }else if(id==='archive'||id==='featured')$('#projects').scrollIntoView()
+}
+$('dialog').addEventListener('close',()=>{
+ if(!$('dialog').open&&projects.some(p=>'#'+p.id===location.hash)){
+   const prev=history.state?.previous
+   if(typeof prev==='string')history.back()
+   else history.replaceState(null,'',location.pathname+location.search)
+ }
+})
+window.addEventListener('hashchange',route)
+route()
 
 // Project a sampled surface with a separate, fine grid behind it.
 const canvas=$('#terrain'),g=canvas.getContext('2d')

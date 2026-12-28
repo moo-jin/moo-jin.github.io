@@ -1,201 +1,313 @@
 const projects = [
   {
-    "id": "Epersona",
-    "name": "E-Persona",
-    "date": "2026.06–08",
-    "cat": "AI 시스템",
-    "role": "팀 프로젝트",
-    "stack": "Python · OpenAI API · Pydantic · JavaScript",
-    "image": "river.png",
-    "summary": "시장 사건을 입력하면 기업별 AI 에이전트가 서로의 선택에 반응하는 과정을 보여줍니다.",
-    "problem": "같은 기업을 서로 다른 이름으로 부를 때, 기존 분석 결과와 근거를 어떻게 이어 쓸 수 있을까?",
-    "work": "초기 기업 페르소나 시뮬레이터와 웹 UI를 만들었습니다. 이후 mj_db 브랜치에서 기업 이름과 별칭을 하나의 식별자로 통합하고, 기업과 사건을 연결하는 위키와 오프라인 뷰어를 구현했습니다.",
-    "result": "HBM 공급 사례에서 8개 기업의 기존 시뮬레이션 캐시를 모두 재사용했습니다. 첫 실행 기록에는 기업 17개와 사건 1개의 위키 페이지가 생성됐고 검증 실패는 없었습니다.",
-    "note": "한 번의 실행에서 확인한 캐시 재사용 기록입니다. 기업 행동의 예측 정확도와는 별개입니다.",
-    "path": "blob/mj_db/output/wiki-first-run-report.md",
-    "link": "첫 실행 보고서"
-  },
-  {
     "id": "block-diffusion-llm",
-    "name": "Block Diffusion LLM",
-    "date": "2026.01–02",
-    "cat": "언어 모델",
-    "role": "MLVLAB 인턴",
-    "stack": "Fast-dLLM v2 · AdaBlock · GSM8K · Semi-AR Decoding",
+    "org": "MLVLAB",
+    "unit": "Machine Learning & Vision Lab",
+    "lab": "https://mlv.kaist.ac.kr/",
+    "advisor": "Hyunwoo J. Kim",
+    "date": [
+      "2026.01 – 현재",
+      "Jan 2026 – Present"
+    ],
+    "name": [
+      "Block Diffusion LLM",
+      "Block Diffusion LLM"
+    ],
+    "subtitle": "Adaptive block-size generation for diffusion language models",
     "image": "tokens.svg",
-    "summary": "문장의 의미가 끊기는 지점에 맞춰 한 번에 생성하는 토큰 수를 조절했습니다.",
-    "problem": "고정 길이로 토큰을 묶으면 하나의 문장이 두 블록으로 나뉩니다. 경계 바로 뒤에 있는 토큰은 예측 신뢰도가 높아도 다음 블록까지 기다려야 합니다.",
-    "work": "MLVLAB 인턴 기간에 진행한 개인 연구입니다. Fast-dLLM v2 7B에서 토큰별 신뢰도를 먼저 계산하고 줄바꿈, 마침표, 쉼표를 기준으로 블록을 나누는 방법을 실험했습니다. AdaBlock v2는 구분자를 찾지 못하면 32토큰을 유지합니다.",
-    "result": "GSM8K에서 난이도별로 20문항씩 평가했습니다. AdaBlock v2는 고정 32토큰 방식보다 쉬운 문제를 한 개 더 맞히고 중간 난이도 문제를 한 개 덜 맞혔습니다. 전체 정답 수는 같았고 평균 처리 시간은 1초 늘었습니다.",
-    "note": "예를 들어 3.14의 점도 문장 끝으로 잘못 인식했습니다. 숫자와 문장 부호를 구분하는 규칙과 경계 탐색에 드는 추가 연산이 개선 과제로 남았습니다.",
-    "path": "blob/main/bd3lm/adablock_analyze.py",
-    "link": "분석 코드",
-    "research": true
-  },
-  {
-    "id": "RAG-project",
-    "name": "자연어 기반 SQL 질의",
-    "date": "2025.05",
-    "cat": "AI 시스템",
-    "role": "CS360 과제",
-    "stack": "Python · Ollama · MySQL · pandas",
-    "image": "sql.svg",
-    "summary": "자연어 질문을 SQL로 변환하고 실행 오류가 나면 쿼리를 고쳐 다시 실행합니다.",
-    "problem": "언어 모델의 출력에서 실행 가능한 SQL을 추출하고, 실행이 실패하면 어떻게 복구할까?",
-    "work": "질문에 테이블 구조, 열의 의미, 조인과 집계 예시를 함께 전달하도록 프롬프트를 작성했습니다. SQL 추출과 데이터베이스 응답 정규화 코드를 수정했습니다.",
-    "result": "첫 실행에서 오류가 반환되면 기존 SQL과 수정 지침을 반영해 한 번 더 생성합니다. 재실행 결과도 같은 파서에 통과시켜 답의 자료형을 맞췄습니다.",
-    "note": "저장소의 과제 안내와 코드에서 확인한 구현입니다. 별도 평가 점수는 제시하지 않습니다.",
-    "path": "blob/main/src/rag.py",
-    "link": "질의 처리 코드"
+    "alt": [
+      "토큰을 블록으로 묶는 과정을 표현한 그림",
+      "Illustration of tokens grouped into blocks"
+    ],
+    "stack": "Fast-dLLM v2 · AdaBlock · GSM8K",
+    "page": 2,
+    "summary": [
+      "한 번에 생성할 토큰 수를 문장 경계에 맞춰 바꾸면 정답률과 처리 시간이 어떻게 달라지는지 비교했습니다.",
+      "I tested how adjusting block size at sentence boundaries affects accuracy and decoding time."
+    ],
+    "work": [
+      "고정 길이 블록은 문장을 중간에서 끊기도 합니다. Fast-dLLM v2 7B에서 토큰의 예측 신뢰도를 먼저 살피고 마침표, 쉼표, 줄바꿈을 기준으로 경계를 고르는 방식을 실험했습니다. 32토큰 안에 경계가 없으면 블록 길이를 그대로 유지했습니다.",
+      "Fixed-length blocks can split a sentence mid-thought. In an individual study with Fast-dLLM v2 7B, I used token confidence to select boundaries at periods, commas and line breaks, retaining the full 32 tokens when no boundary was found."
+    ],
+    "result": [
+      "GSM8K 60문항에서 두 방식 모두 54개를 맞혔습니다. 경계를 탐색한 방식은 한 문제당 평균 1초가 더 걸렸고, 3.14의 소수점을 문장 끝으로 오인하는 사례가 있었습니다.",
+      "Both methods answered 54 of 60 GSM8K questions correctly. Boundary detection added one second per question on average. It could also mistake a decimal point, as in 3.14, for the end of a sentence."
+    ],
+    "table": [
+      [
+        "방식",
+        "정답 수",
+        "평균 시간"
+      ],
+      [
+        "Method",
+        "Correct",
+        "Mean time"
+      ],
+      [
+        "32 tokens",
+        "54/60",
+        "4.3 s"
+      ],
+      [
+        "AdaBlock v2",
+        "54/60",
+        "5.3 s"
+      ]
+    ],
+    "github": "https://github.com/moo-jin/block-diffusion-llm"
   },
   {
     "id": "rirolab-vla",
-    "name": "RIRO Lab · VLA 정밀 조작 평가",
-    "date": "2025",
-    "role": "연구 인턴",
-    "cat": "로보틱스",
+    "org": "RIRO Lab",
+    "unit": "Robust Intelligence & Robotics Laboratory",
+    "lab": "https://rirolab.kaist.ac.kr/",
+    "advisor": "Deahyung Park",
+    "date": [
+      "2025.08 – 12",
+      "Aug – Dec 2025"
+    ],
+    "name": [
+      "VLA 정밀 조작 평가",
+      "Precision manipulation with VLAs"
+    ],
+    "subtitle": "Isaac Lab data collection and vision-language-action evaluation",
+    "stack": "Isaac Lab · OpenVLA-7B · Isaac Sim",
+    "page": 3,
     "image": "peg-insertion.png",
-    "study": true,
-    "research": true,
-    "stack": "Isaac Lab · OpenVLA-7B · Isaac Sim · robomimic · 강화학습 · Peg-in-Hole",
-    "summary": "로봇이 핀을 구멍 앞까지 가져가고도 넣지 못하는 이유를 카메라 화면과 시연 데이터에서 찾았습니다.",
-    "problem": "핀을 구멍 가까이 가져가는 동작과 정확히 맞춰 넣는 동작은 달랐습니다. 고정된 외부 카메라 한 대로 작업대 전체를 찍으면 핀 끝과 구멍 사이의 작은 차이를 구별하기 어려웠습니다.",
-    "work": "RIRO Lab에서 정밀 조작 평가 과제로 핀 삽입을 선정하고, Isaac Lab에서 시연 수집부터 시각·언어·행동(VLA) 모델 학습과 평가까지 연결했습니다. 시연 50개로 OpenVLA-7B를 미세 조정한 뒤 입력 영상의 확대 여부에 따라 삽입 성공률을 비교했습니다.",
-    "result": "전체 화면을 입력했을 때는 성공률이 0%였습니다. 핀 주변을 확대해 잘라낸 화면에서는 간헐적으로 삽입에 성공했지만 성공률은 10% 미만이었습니다. 구멍 위치가 달라지는 경우를 시연이 충분히 담았는지도 점검했습니다.",
-    "keywords": "RIROLAB Robotics Robot Manipulation 로봇 정밀조작",
-    "note": "후속 실험에서는 핀이 가장자리에 닿은 채 밀려 들어가는 사례를 확인했습니다. 접촉 센서를 추가하고 불필요한 접촉력을 줄이도록 학습 조건을 바꿔, 삽입 전에 핀을 정렬하는 시연을 더 많이 수집했습니다.",
-    "credit": "RIRO Lab · 2025년 8월 31일 미팅 자료",
-    "alt": "Isaac Lab에서 로봇 팔이 노란 핀을 금속 구멍 위로 옮긴 장면",
+    "alt": [
+      "로봇 팔이 핀을 구멍에 맞추는 시뮬레이션",
+      "A simulated gripper aligning a peg with a hole"
+    ],
+    "summary": [
+      "로봇이 핀을 구멍 앞까지 가져간 뒤 삽입에 실패하는 원인을 입력 영상과 시연 데이터에서 찾았습니다.",
+      "I studied why a robot could bring a peg to a hole but still fail to insert it."
+    ],
+    "work": [
+      "Isaac Lab에서 로봇의 시연을 수집하고 VLA 모델의 학습과 평가를 연결했습니다. 시연 50개로 OpenVLA-7B를 미세 조정한 뒤 카메라가 작업대 전체를 보여 줄 때와 핀 주변을 확대해 보여 줄 때를 비교했습니다.",
+      "I built an Isaac Lab data collection pipeline and ran VLA evaluations. With OpenVLA-7B fine-tuned on 50 demonstrations, we compared a full workbench view with a magnified crop around the peg."
+    ],
+    "result": [
+      "전체 화면에서는 삽입 성공률이 0%였고, 확대 화면에서도 10% 미만이었습니다. 후속 실험에서는 가장자리에 핀을 대고 밀어 넣는 동작을 확인했습니다. 접촉 센서를 추가하고 접촉력을 줄이도록 학습 조건을 조정해 핀을 먼저 정렬하는 시연을 더 많이 수집했습니다.",
+      "Insertion success was 0% with the full image and below 10% with the crop. In follow-up work, I found that some successful trials relied on sliding along the rim. I added contact sensing and adjusted the training objective to collect more demonstrations that aligned the peg first."
+    ],
+    "credit": [
+      "RIRO Lab · 2025년 8월 31일 미팅 자료",
+      "RIRO Lab · Meeting slides, 31 August 2025"
+    ],
     "scenes": [
       [
-        "실험 환경",
+        [
+          "실험 환경",
+          "Setup"
+        ],
         "peg-insertion.png",
-        "외부 카메라에서 본 핀과 구멍의 위치"
+        [
+          "외부 카메라에서 본 핀과 구멍",
+          "Peg and hole as seen by the external camera"
+        ]
       ],
       [
-        "삽입 동작 GIF",
+        [
+          "삽입 동작 GIF",
+          "Trial GIF"
+        ],
         "peg-trial.gif",
-        "핀 끝과 구멍의 정렬을 살펴보는 시뮬레이션 기록"
+        [
+          "핀 끝과 구멍의 정렬을 확인하는 장면",
+          "A simulated insertion trial"
+        ]
       ]
     ]
   },
   {
     "id": "ee405-cube-delivery",
-    "name": "EE405 · 음성 명령으로 큐브 배달",
-    "date": "2025.09–12",
-    "role": "로봇 4실 · 3인 팀",
-    "cat": "로보틱스",
+    "org": "EE405",
+    "date": [
+      "2025 가을 · 팀",
+      "Fall 2025 · Team"
+    ],
+    "name": [
+      "음성 명령으로 큐브 배달",
+      "LLM-guided cube delivery"
+    ],
+    "subtitle": "Embodied AI System for LLM-Guided Cube Delivery",
     "image": "ee405-robot.png",
-    "study": true,
-    "stack": "ROS 2 · Gemini 2.5 Flash · Whisper · Karto SLAM · MPPI · ICP · 역기구학",
-    "summary": "주변을 스캔한 이미지와 음성 명령을 바탕으로 로봇이 큐브를 찾아 옮기고 출발점에 돌아오도록 했습니다.",
-    "problem": "큐브와 목적지의 위치가 매번 바뀌는 환경에서 “강아지 사진 앞의 큐브를 고양이 사진 앞으로 옮기고 돌아와”라는 지시를 로봇이 실행할 수 있는 순서로 바꿔야 했습니다.",
-    "work": "3인 팀에서 음성 입력과 작업 계획을 맡았습니다. Whisper로 음성을 텍스트로 바꾸고, Gemini 2.5 Flash에 주변을 스캔한 이미지와 사용자 요청을 함께 전달했습니다. 응답을 주행과 조작 모듈이 순서대로 실행할 수 있는 행동 목록으로 받도록 프롬프트를 설계했습니다.",
-    "result": "생성한 계획을 ROS 2에 연결했습니다. 팀은 Karto SLAM으로 만든 지도에서 MPPI로 장애물을 피하고, ICP로 큐브의 위치와 방향을 추정했습니다. 로봇 팔은 역기구학으로 큐브를 집어 지정된 위치에 놓고, 이동 로봇은 출발점으로 복귀했습니다.",
-    "keywords": "로봇4실 로봇 4실 Cube Delivery Embodied AI Robotics LLM Robot",
-    "credit": "EE405 강의 자료 · Team 8 발표 6쪽 수록",
-    "alt": "녹색 이동 로봇이 파란 큐브를 빨간 상자 안으로 옮기는 모습",
+    "page": 4,
+    "alt": [
+      "녹색 로봇이 큐브를 옮기는 장면",
+      "A mobile robot moving a cube"
+    ],
+    "stack": "ROS 2 · Gemini 2.5 Flash · Whisper · Karto SLAM · MPPI · ICP",
+    "summary": [
+      "“강아지 사진 앞의 큐브를 고양이 사진 앞으로 옮기고 돌아와.” 음성 지시를 로봇의 이동과 조작 순서로 바꿨습니다.",
+      "I translated spoken instructions into actions to find, pick up and deliver a cube, then return to the start."
+    ],
+    "work": [
+      "로봇 4실의 3인 팀에서 음성 입력과 작업 계획을 맡았습니다. Whisper로 음성을 텍스트로 바꾸고, Gemini에 주변 영상과 명령을 함께 전달했습니다. 큐브와 목적지의 위치가 달라져도 실행 순서를 정하도록 프롬프트를 설계했습니다.",
+      "I handled speech input and task planning on a three-person team. I passed both the Whisper transcript and camera observations to Gemini, prompting it to plan actions as the layout changed."
+    ],
+    "result": [
+      "계획을 ROS 2의 주행·조작 모듈과 연결했습니다. 팀은 Karto SLAM으로 만든 지도에서 MPPI로 장애물을 피하고, ICP로 큐브의 위치와 방향을 추정했습니다. 로봇 팔은 역기구학으로 큐브를 집어 지정된 위치에 놓았습니다.",
+      "We connected the plan to navigation and manipulation in ROS 2. The robot used Karto SLAM for mapping, MPPI for obstacle avoidance, ICP for pose estimation and inverse kinematics for pick-and-place."
+    ],
+    "credit": [
+      "EE405 강의 자료 · Team 8 발표 6쪽 수록",
+      "EE405 lecture materials · Team 8 presentation, slide 6"
+    ],
     "scenes": [
       [
-        "환경 스캔",
+        [
+          "환경 스캔",
+          "Scan"
+        ],
         "map",
-        "공간을 탐색하며 지도를 만들고 큐브와 목적지를 확인합니다."
+        [
+          "공간을 탐색하며 지도를 만들고 큐브와 목적지를 확인합니다.",
+          "Build a map and locate the target."
+        ]
       ],
       [
-        "주행",
+        [
+          "주행",
+          "Navigate"
+        ],
         "path",
-        "이동 계획을 따라 장애물을 피해 큐브에 접근합니다."
+        [
+          "이동 계획을 따라 장애물을 피해 큐브에 접근합니다.",
+          "Navigate around obstacles."
+        ]
       ],
       [
-        "집기",
+        [
+          "집기",
+          "Pick"
+        ],
         "pick",
-        "큐브의 위치와 방향을 추정해 그리퍼를 맞춥니다."
+        [
+          "큐브의 위치와 방향을 추정해 그리퍼를 맞춥니다.",
+          "Align the gripper with the cube."
+        ]
       ],
       [
-        "배달",
+        [
+          "배달",
+          "Place"
+        ],
         "drop",
-        "지정된 곳에 큐브를 놓고 출발점으로 복귀합니다."
+        [
+          "지정된 곳에 큐브를 놓고 출발점으로 복귀합니다.",
+          "Deliver the cube and return to the start."
+        ]
       ]
     ]
   },
   {
-    "id": "ProMetaR",
-    "name": "ProMetaR 표정 데이터 확장",
-    "date": "2025.05",
-    "cat": "컴퓨터 비전",
-    "role": "포크 확장",
-    "stack": "Python · Dassl · CLIP · Few-shot",
-    "image": "",
-    "summary": "프롬프트 학습 실험에 기본 표정과 복합 표정 데이터셋을 연결했습니다.",
-    "problem": "기존 프롬프트 학습 코드를 유지하면서 서로 다른 표정 분류 데이터를 비교하려면 무엇이 필요할까?",
-    "work": "mlvlab의 ProMetaR를 포크하고 AffectNet, RAF, RAF_compound용 데이터 로더를 추가했습니다. 데이터셋별 클래스 이름과 분할 파일을 기존 학습 인터페이스에 맞췄습니다.",
-    "result": "AffectNet의 8개 표정과 RAF_compound의 11개 복합 표정 등을 등록하고, 소수 표본으로 학습할 때 데이터 분할을 저장하고 다시 불러오도록 구성했습니다.",
-    "note": "기여 범위는 데이터셋 연동입니다. 원 논문과 기본 학습 방법은 mlvlab의 작업입니다.",
-    "path": "tree/main/datasets",
-    "link": "데이터 로더"
+    "id": "stage-diffusion",
+    "org": "CS492C",
+    "date": [
+      "2025 가을 · 팀",
+      "Fall 2025 · Team"
+    ],
+    "name": [
+      "캐릭터 진화 단계 제어",
+      "Stage-controlled diffusion"
+    ],
+    "subtitle": "Stage-Controlled Conditional Diffusion for Character Evolution Generation",
+    "page": 5,
+    "stack": "SDXL · LoRA · Stage embedding",
+    "image": "stages.png",
+    "alt": [
+      "단계 값을 0에서 1까지 바꿔 생성한 11개 이미지",
+      "Eleven generated images as the stage varies from 0 to 1"
+    ],
+    "credit": [
+      "CS492C · Team 17 프로젝트 포스터",
+      "CS492C · Team 17 poster"
+    ],
+    "summary": [
+      "프롬프트는 그대로 두고 0에서 1 사이의 값 하나로 캐릭터의 진화 단계를 조절했습니다.",
+      "We controlled a character’s evolution with one continuous value while keeping the text prompt fixed."
+    ],
+    "work": [
+      "캐릭터의 형태와 색을 유지할 수 있도록 이전 단계의 노이즈 제거 과정에서 분기해 0, 0.5, 1 단계의 학습 데이터를 만들었습니다. 단계 값을 MLP로 변환해 텍스트 임베딩에 더하고 SDXL의 U-Net을 LoRA로 미세 조정했습니다.",
+      "I built training examples at stages 0, 0.5 and 1 by branching from intermediate denoising states. We added a learned stage embedding to the text representation and fine-tuned the SDXL U-Net with LoRA."
+    ],
+    "result": [
+      "단계별 외형을 묘사한 문장에 대해 BLIP 캡션만 사용한 기준 모델보다 높은 CLIP 점수를 얻었습니다. 시각적 일관성은 단계별 생성 이미지를 나란히 놓고 확인했습니다.",
+      "The model scored higher than the caption-only baseline on CLIP similarity to stage-specific descriptions. We checked consistency separately by comparing the generated images side by side."
+    ]
   },
   {
-    "id": "nodejs-study",
-    "name": "Express 라우팅 실습",
-    "date": "2025.01",
-    "cat": "기초 실습",
-    "role": "웹 기초",
-    "stack": "JavaScript · Node.js · Express",
-    "image": "",
-    "summary": "Node.js 서버에서 경로 변수와 쿼리 문자열을 구분해 JSON으로 응답했습니다.",
-    "problem": "같은 GET 요청이라도 사용자 정보를 URL의 어느 부분에 담는지에 따라 처리 방식은 어떻게 달라질까?",
-    "work": "Express에서 경로별 응답을 만들고 req.params와 req.query로 입력을 읽었습니다.",
-    "result": "경로에서 받은 사용자 ID와 쿼리로 받은 이름·직업을 각각 JSON으로 반환하는 예제를 작성했습니다.",
-    "note": "",
-    "path": "blob/main/index.js",
-    "link": "라우팅 코드"
+    "id": "llm-judge",
+    "org": "CS470",
+    "date": [
+      "2025 봄 · 팀",
+      "Spring 2025 · Team"
+    ],
+    "name": [
+      "평가 언어에 따른 LLM의 판단 편향",
+      "Language bias in LLM judges"
+    ],
+    "subtitle": "Quantifying Linguistic Bias in LLM-as-a-Judge via Preference Accuracy and Attention Analysis",
+    "page": 5,
+    "stack": "HelpSteer 3 · LLM-as-a-Judge · Attention",
+    "image": "language.png",
+    "alt": [
+      "언어 조합별 선호 판단 결과를 나타낸 히트맵",
+      "Heatmap of pairwise preferences across languages"
+    ],
+    "credit": [
+      "CS470 · Team P07 최종 포스터",
+      "CS470 · Team P07 poster"
+    ],
+    "summary": [
+      "같은 뜻의 답변도 언어에 따라 평가가 달라지는지, 세 모델의 판단을 사람의 선호와 비교했습니다.",
+      "We compared three models’ judgments with human preferences across languages."
+    ],
+    "work": [
+      "실험 설계와 번역 데이터 구성, 결과 분석을 맡았습니다. HelpSteer 3의 답변 쌍을 번역하고 역번역으로 의미를 확인했습니다. 모델의 판단이 사람의 선호와 얼마나 일치하는지 측정하고 어텐션 맵을 분석했습니다.",
+      "I helped design the experiment, prepare translated HelpSteer 3 response pairs and analyze the results. We checked meaning through back-translation, measured agreement with human preferences and examined attention maps."
+    ],
+    "result": [
+      "세 모델 모두에서 언어별 편향을 관찰했습니다. 팀의 편향 점수는 Gemini 2.5 Flash 0.17, GPT-4o mini 0.54, Qwen3-8B 1.34였습니다. 어텐션 점수가 높은 토큰만으로는 차이의 원인을 특정하기 어려웠습니다.",
+      "All three models showed bias. Our bias scores were 0.17 for Gemini 2.5 Flash, 0.54 for GPT-4o mini and 1.34 for Qwen3-8B. High-attention tokens alone did not explain the differences."
+    ]
   },
   {
-    "id": "EE485",
-    "name": "EE485",
-    "date": "2021.06",
-    "cat": "기초 실습",
-    "role": "수업 실습",
-    "stack": "C · Git",
-    "image": "",
-    "summary": "C 파일을 나눠 작성하고 브랜치 생성과 병합을 연습했습니다.",
-    "problem": "작은 변경을 파일과 브랜치 단위로 관리하는 방법을 익혔습니다.",
-    "work": "hello.c와 name.c를 추가하고 hello 브랜치를 병합했습니다.",
-    "result": "병합을 시험하는 변경과 최종 병합이 커밋 기록에 남아 있습니다.",
-    "note": "",
-    "path": "commits/master/",
-    "link": "커밋 기록"
-  },
-  {
-    "id": "EE485s",
-    "name": "EE485s",
-    "date": "2021.06",
-    "cat": "기초 실습",
-    "role": "수업 실습",
-    "stack": "C · Git",
-    "image": "",
-    "summary": "EE485와 같은 주제의 별도 Git 실습 기록입니다.",
-    "problem": "같은 C 실습의 브랜치 작업 과정을 별도 저장소에 기록했습니다.",
-    "work": "hello.c와 name.c 파일을 만들고 hello 브랜치를 병합했습니다.",
-    "result": "EE485와 내용이 겹치는 실습으로, 별도의 완성 제품으로 집계하지 않았습니다.",
-    "note": "",
-    "path": "commits/master/",
-    "link": "커밋 기록"
-  },
-  {
-    "id": "moo-jin",
-    "name": "GitHub 프로필",
-    "date": "2021–2025",
-    "cat": "기타",
-    "role": "프로필",
-    "stack": "Markdown",
-    "image": "",
-    "summary": "KAIST 전기전자·전산 분야와 AI, 지능형 로봇에 대한 관심사를 소개합니다.",
-    "problem": "GitHub 방문자가 전공 분야와 관심사를 바로 확인할 수 있게 했습니다.",
-    "work": "프로필 저장소의 README에 전기전자·전산 분야와 관심 주제를 영어로 정리했습니다.",
-    "result": "GitHub 계정 첫 화면에서 읽을 수 있습니다.",
-    "note": "",
-    "path": "blob/main/README.md",
-    "link": "프로필 README"
+    "id": "exp-clip",
+    "org": "CS371",
+    "date": [
+      "2025 봄 · 개인",
+      "Spring 2025 · Individual"
+    ],
+    "name": [
+      "복합 표정의 제로샷 인식",
+      "Zero-shot facial expression recognition"
+    ],
+    "subtitle": "Improving Zero-Shot Facial Expression Recognition by Integrating Exp-CLIP with CoCoOp",
+    "page": 5,
+    "stack": "Exp-CLIP · CoCoOp · PyTorch",
+    "image": "expressions.png",
+    "alt": [
+      "복합 표정 11종의 분류 혼동 행렬",
+      "Confusion matrix for eleven compound expressions"
+    ],
+    "credit": [
+      "CS371 · RAF-Compound 평가 결과",
+      "CS371 · RAF-Compound evaluation"
+    ],
+    "summary": [
+      "기쁨과 놀람처럼 여러 감정이 함께 나타나는 얼굴을 분류하기 위해 이미지별로 프롬프트를 조정했습니다.",
+      "I adapted prompts to each image to recognize expressions that combine emotions such as happiness and surprise."
+    ],
+    "work": [
+      "표정 인식에 특화된 Exp-CLIP에 입력 이미지에 따라 프롬프트를 조정하는 CoCoOp을 결합했습니다. AffectNet으로 학습한 뒤 RAF-Compound의 복합 표정 11종에 대해 CoOp과 CoCoOp을 비교했습니다.",
+      "I paired Exp-CLIP with CoCoOp, which conditions the prompt on the input image. After training on AffectNet, I compared CoOp and CoCoOp on eleven RAF-Compound categories."
+    ],
+    "result": [
+      "저장된 평가 실행에서 CoOp의 정확도는 17.93%, CoCoOp은 27.40%였습니다. 혼동 행렬로 서로 자주 뒤바뀌는 표정을 확인했습니다.",
+      "In the recorded evaluation, accuracy was 17.93% with CoOp and 27.40% with CoCoOp. I used the confusion matrix to identify commonly confused expressions."
+    ]
   }
 ]
