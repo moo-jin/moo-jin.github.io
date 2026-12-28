@@ -1,6 +1,6 @@
 # Mujin Shin · 신무진
 
-[Homepage](https://moo-jin.github.io/) · [CV (English)](https://moo-jin.github.io/Mujin-Shin-CV.pdf?v=research4) · [Portfolio PDF (Korean)](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c) · [GitHub](https://github.com/moo-jin)
+[Homepage](https://moo-jin.github.io/) · [CV (English)](https://moo-jin.github.io/Mujin-Shin-CV.pdf?v=research5) · [Portfolio PDF (Korean)](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c) · [GitHub](https://github.com/moo-jin)
 
 KAIST · Electrical Engineering and Computer Science, double major
 Research interests · AI Agent, Efficient ML, VLA
