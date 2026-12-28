@@ -49,6 +49,37 @@ const projects = [
     "link": "질의 처리 코드"
   },
   {
+    "id": "rirolab-vla",
+    "name": "RIRO Lab · VLA 정밀 조작 평가",
+    "date": "2025 하반기",
+    "role": "연구 인턴",
+    "cat": "로보틱스",
+    "image": "precision.svg",
+    "study": true,
+    "research": true,
+    "stack": "Isaac Lab · Isaac Sim · VLA · 강화학습 · Peg-in-Hole",
+    "summary": "로봇이 핀을 구멍에 꽂을 때 정확히 정렬했는지, 가장자리를 따라 밀어 넣었는지 분석했습니다.",
+    "problem": "핀 삽입에 성공한 영상에서도 로봇이 구멍 가장자리에 핀을 대고 미끄러뜨리는 동작이 보였습니다. 삽입 성공률만으로는 시각 정보를 이용해 위치를 얼마나 정확히 맞췄는지 알기 어려웠습니다.",
+    "work": "RIRO Lab 인턴으로 Isaac Lab에서 강화학습 정책의 시연을 수집하고, 시각·언어·행동(VLA) 모델의 학습과 평가를 연결했습니다. 시뮬레이션 영상과 궤적을 검토한 뒤 접촉 센서를 추가하고, 불필요한 접촉력이 작아지도록 정책의 학습 조건을 조정했습니다.",
+    "result": "핀과 구멍을 먼저 정렬하는 시연이 더 많이 포함된 데이터셋을 다시 만들었습니다. 이 데이터로 VLA 모델을 재학습하고 기존과 같은 성공 기준으로 성능을 비교했습니다.",
+    "keywords": "RIROLAB Robotics Robot Manipulation 로봇 정밀조작"
+  },
+  {
+    "id": "ee405-cube-delivery",
+    "name": "EE405 · 음성 명령으로 큐브 배달",
+    "date": "2025.09–12",
+    "role": "로봇 4실 · 3인 팀",
+    "cat": "로보틱스",
+    "image": "delivery.svg",
+    "study": true,
+    "stack": "ROS 2 · Gemini · Whisper · Karto SLAM · MPPI · ICP · 역기구학",
+    "summary": "로봇이 음성 지시와 주변 영상을 함께 해석해 큐브를 원하는 곳에 옮기고 출발점으로 돌아옵니다.",
+    "problem": "큐브와 목적지의 위치가 매번 바뀌는 환경에서 “강아지 사진 앞의 큐브를 고양이 사진 앞으로 옮기고 돌아와”라는 지시를 로봇이 실행할 수 있는 순서로 바꿔야 했습니다.",
+    "work": "EE405 로봇 4실 팀 프로젝트에서 음성 입력과 작업 계획을 맡았습니다. Whisper로 음성을 텍스트로 바꾸고, Gemini가 주변을 스캔한 이미지와 명령을 함께 읽어 이동·집기·놓기·복귀 순서를 정하도록 프롬프트를 설계했습니다.",
+    "result": "계획을 ROS 2의 주행·조작 모듈과 연결했습니다. 팀은 Karto SLAM으로 지도를 만들고 MPPI로 장애물을 피해 이동했습니다. ICP로 큐브의 위치와 방향을 추정한 뒤 역기구학으로 로봇 팔을 움직여 큐브를 옮겼습니다.",
+    "keywords": "로봇4실 로봇 4실 Cube Delivery Embodied AI Robotics LLM Robot"
+  },
+  {
     "id": "ProMetaR",
     "name": "ProMetaR 표정 데이터 확장",
     "date": "2025.05",

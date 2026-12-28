@@ -10,30 +10,36 @@ const other={
   ProMetaR:[['https://github.com/mlvlab/ProMetaR','원본 저장소']],
   'RAG-project':[['https://github.com/moo-jin/RAG-project/commit/2ee228ba','기여 내역']]
 }
-$('.cards').innerHTML=projects.slice(0,3).map(p=>`<button class="card" data-project="${p.id}">
+const projectCard=p=>`<button class="card" data-project="${p.id}">
 <div class="cover"><img src="${p.image}" alt=""></div>
-<div class="metadata">${p.cat}<i></i>${p.date.slice(0,4)}${lock(p)}</div>
-<h3>${p.name}</h3><p>${p.summary}</p><div class="tags">${tags(p)}</div></button>`).join('')
+<div class="metadata">${p.study?p.role:p.cat}<i></i>${p.date.slice(0,4)}${lock(p)}</div>
+<h3>${p.name}</h3><p>${p.summary}</p><div class="tags">${tags(p)}</div></button>`
+$('#featured .cards').innerHTML=projects.slice(0,3).map(projectCard).join('')
+$('.robots').innerHTML=projects.filter(p=>p.study).map(projectCard).join('')
 let active='전체'
 const filters=['전체',...new Set(projects.map(p=>p.cat)),'연구 기록']
 $('.filters').innerHTML=filters.map(name=>`<button>${name}</button>`).join('')
 function render(){
   document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===active))
   const q=$('#q').value.trim().toLowerCase()
-  const result=projects.filter(p=>(active==='전체'||active===p.cat||(active==='연구 기록'&&p.research))&&[p.name,p.id,p.cat,p.role,p.stack,p.summary,p.work].join(' ').toLowerCase().includes(q))
+  const result=projects.filter(p=>(active==='전체'||active===p.cat||(active==='연구 기록'&&p.research))&&[p.name,p.id,p.cat,p.role,p.stack,p.summary,p.work,p.keywords].join(' ').toLowerCase().includes(q))
   $('#total').textContent=result.length
   $('.records').innerHTML=result.map(p=>`<button class="row" data-project="${p.id}"><span class="date">${p.date}</span><span class="repo">${p.name}${lock(p)}</span><span class="desc">${p.summary}</span><span class="kind">${p.role}</span><span class="plus" aria-hidden="true">+</span></button>`).join('')||'<div class="empty">조건에 맞는 기록이 없습니다. <button id="clear">검색 초기화</button></div>'
 }
 $('#q').oninput=render
 function show(p){
-  const sources=[[url(p),svg('git')+'GitHub'],...(p.path?[[url(p)+'/'+p.path,p.link]]:[]),...(other[p.id]||[])]
-  const chart=p.research?`<table><caption>GSM8K 60문항 · NVIDIA L4</caption><thead><tr><th>생성 방식</th><th>정답 수</th><th>평균 시간</th></tr></thead><tbody><tr><td>고정 32토큰</td><td>54/60</td><td>4.3초</td></tr><tr><td>AdaBlock v2</td><td>54/60</td><td>5.3초</td></tr></tbody></table>`:''
+  const sources=p.study?[["Mujin-Shin-Portfolio.pdf#page=3",svg('file')+'로보틱스 PDF']]:[[url(p),svg('git')+'GitHub'],...(p.path?[[url(p)+'/'+p.path,p.link]]:[]),...(other[p.id]||[])]
+  const chart=p.id==='block-diffusion-llm'?`<table><caption>GSM8K 60문항 · NVIDIA L4</caption><thead><tr><th>생성 방식</th><th>정답 수</th><th>평균 시간</th></tr></thead><tbody><tr><td>고정 32토큰</td><td>54/60</td><td>4.3초</td></tr><tr><td>AdaBlock v2</td><td>54/60</td><td>5.3초</td></tr></tbody></table>`:''
   $('article').innerHTML=`<div class="metadata">${p.date}<i></i>${p.role}${lock(p)}</div><h2 id="detail">${p.name}</h2><p class="tech">${p.stack}</p>
   ${p.problem?`<h4>문제</h4><p>${p.problem}</p>`:''}
   ${p.work?`<h4>기여한 부분</h4><p>${p.work}</p>`:''}
   <h4>${p.work?'결과':'저장소 상태'}</h4><p>${p.result}</p>${chart}
   ${p.note?`<aside>${p.note}</aside>`:''}<div class="actions">${sources.map(([href,name],i)=>link(href,name,i===0)).join('')}</div>
   `
+  if(p.study){
+    const steps=p.id==='rirolab-vla'?['시연 수집','궤적 검토','접촉력 조정','재평가']:['음성 인식','작업 계획','이동·조작','복귀']
+    $('article .tech').insertAdjacentHTML('afterend','<ol class="steps">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>')
+  }
   $('dialog').showModal()
   $('dialog').scrollTop=0
 }
