@@ -12,31 +12,59 @@ function scene(p,i){
   if(p.org==='EE405')return `<span class="shot ${asset}"><img src="${p.image}" alt="${t(alt)}"></span>`
   return `<img class="experiment" src="${asset}" alt="${i?t(alt):t(p.alt)}">`
 }
-function cover(p){
-  return `<div class="cover">${p.scenes?scene(p,p.org==='EE405'?3:0):`<img src="${p.image}" alt="${t(p.alt)}">`}</div>`
+const projectById=id=>projects.find(p=>p.id===id)
+const robot=projectById('ee405-cube-delivery')
+let step=3
+function drawSteps(){
+  $('.robot-photo').innerHTML=scene(robot,step)
+  $('.steps').innerHTML=robot.scenes.map(([text],i)=>`<button data-step="${i}" aria-pressed="${step===i}">${t(text)}</button>`).join('')
 }
-function card(p){
-  const meta=`<div class="metadata"><b>${p.org}</b><span>${t(p.date)}</span></div>`
-  return `<button class="card" data-project="${p.id}">${cover(p)}
-    <div class="copy">${meta}<h3>${t(p.name)} ${arrow}</h3>
-    <p>${t(p.summary)}</p>
-    <div class="tags">${p.stack.split(' · ').slice(0,3).map(s=>`<span>${s}</span>`).join('')}</div>
-    </div></button>`
+$('.steps').onclick=e=>{
+  const btn=e.target.closest('button')
+  if(!btn)return
+  step=Number(btn.dataset.step)
+  drawSteps()
+  $('.steps').children[step].focus({preventScroll:true})
+}
+function entry(p){
+  return `<div class="row">
+    <div class="info"><b>${p.org}</b><span>${t(p.internship||p.date)}</span>
+    ${p.lab?`<span>${tr('연구 인턴','Research intern')}</span><span>${tr('지도교수','Advisor')} · ${p.advisor}</span>`:''}</div>
+    <div><h3><a href="#${p.id}" data-project="${p.id}">${t(p.name)} ${arrow}</a></h3>
+    <p>${t(p.summary)}</p>${p.lab?`<div class="links"><a href="${p.lab}">${p.unit}</a>${p.github?`<a href="${p.github}">GitHub</a>`:''}</div>`:''}</div>
+    <a class="thumb" href="#${p.id}" aria-label="${t(p.name)}"><img loading="lazy" src="${p.image}" alt="${t(p.alt)}"></a>
+  </div>`
 }
 function render(){
   document.documentElement.lang=en?'en':'ko'
   labels.forEach(el=>el.textContent=en?el.dataset.en:el.dataset.ko)
-  document.querySelectorAll('[data-ep]').forEach(a=>a.href='epersona/'+(en?'?lang=en':'')+'#demo')
-  $('#name').innerHTML=tr('신무진 <span>Mujin Shin</span>','Mujin Shin <span>신무진</span>')
+  $('[data-ep]').href='epersona/'+(en?'?lang=en':'')+'#demo'
+  $('#name').innerHTML=tr('신무진 <span lang="en">Mujin Shin</span>','Mujin Shin <span lang="ko">신무진</span>')
   $('#lang').textContent=tr('EN','KO')
+  $('#lang').lang=tr('en','ko')
   $('#lang').setAttribute('aria-label',tr('English','한국어'))
-  $('#dismiss').setAttribute('aria-label',tr('닫기','Close'))
-  $('.cards').innerHTML=projects.filter(p=>p.lab).map(card).join('')
-  $('.course-list').innerHTML=projects.filter(p=>!p.lab).map(card).join('')
+  for(const id of ['#dismiss','#stop'])$(id).setAttribute('aria-label',tr('닫기','Close'))
+  $('.appointments').innerHTML=projects.filter(p=>p.lab).map(entry).join('')
+  $('.other-list').innerHTML=['stage-diffusion','exp-clip'].map(id=>entry(projectById(id))).join('')
+  drawSteps()
+}
+const movie=$('#movie'), video=$('video')
+$('#watch').onclick=()=>{
+  movie.showModal()
+  video.currentTime=0
+  video.play().catch(()=>{if(video.error)$('#fallback').hidden=false})
+}
+video.addEventListener('error',()=>$('#fallback').hidden=false)
+movie.addEventListener('close',()=>video.pause())
+$('#stop').onclick=()=>movie.close()
+$('#architecture').onclick=e=>{
+  const box=$('#system')
+  box.hidden=!box.hidden
+  e.currentTarget.setAttribute('aria-expanded',String(!box.hidden))
 }
 function media(p){
   if(p.scenes){
-    const i=p.org==='EE405'?3:0
+    const i=p.org==='EE405'?step:0
     return `<figure class="gallery"><div class="scene">${scene(p,i)}</div>
     <div class="scene-nav" role="group" aria-label="${tr('실험 장면 선택','Choose a scene')}">${p.scenes.map(([label],j)=>`<button type="button" data-scene="${j}" aria-pressed="${i===j}">${t(label)}</button>`).join('')}</div>
     <figcaption><span aria-live="polite">${t(p.scenes[i][2])}</span><small>${t(p.credit)}</small></figcaption></figure>`
@@ -61,44 +89,50 @@ function show(p){
       const i=Number(btn.dataset.scene)
       gallery.querySelectorAll('button').forEach(tab=>tab.setAttribute('aria-pressed',String(btn===tab)))
       gallery.querySelector('.scene').innerHTML=scene(p,i)
-      const modal=$('dialog')
+      const modal=$('#project')
       const shift=gallery.getBoundingClientRect().top-modal.getBoundingClientRect().top-67
       if(shift<0)modal.scrollTop+=shift
       gallery.querySelector('figcaption span').textContent=t(p.scenes[i][2])
     })
   }
-  $('dialog').showModal()
-  $('dialog').scrollTop=0
+  $('#project').showModal()
+  $('#project').scrollTop=0
 }
 $('#lang').onclick=()=>{en=!en;localStorage.setItem('language',en?'en':'ko');render()}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button')
-  if(b?.dataset.project){
-    history.pushState({previous:location.hash},'', '#'+b.dataset.project)
-    show(projects.find(p=>p.id===b.dataset.project))
-  }
-  if(b?.id==='dismiss')$('dialog').close()
+const dialog=$('#project')
+$('#dismiss').onclick=()=>dialog.close()
+for(const el of [movie,dialog])el.addEventListener('click',e=>{
+  if(e.target!==el)return
+  const r=el.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)el.close()
 })
-$('dialog').addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()})
-render()
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]')
+  if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  const target=projectById(a.hash.slice(1))
+  if(!target)return
+  e.preventDefault()
+  history.pushState({previous:location.hash},'',a.hash)
+  show(target)
+})
 function route(){
- const id=location.hash.slice(1)
- if(id==='Epersona'||id==='e-persona')$('#epersona').scrollIntoView()
- const el=id==='robotics'?'rirolab-vla':id
- const target=projects.find(p=>p.id===el)
- if($('dialog').open&&(!target||id==='robotics'))$('dialog').close()
- if(target){
-  const card=document.querySelector(`[data-project="${el}"]`)
-  card.scrollIntoView({block:'center',behavior:'instant'})
-  if(id!=='robotics')show(target)
- }else if(id==='archive'||id==='featured')$('#projects').scrollIntoView()
+  const id=location.hash.slice(1)
+  const target=projectById(id)
+  if(!target&&dialog.open)dialog.close()
+  if(target){
+    const a=document.querySelector(`[data-project="${id}"]`)
+    const row=a.closest('.feature,.row')||a
+    row.scrollIntoView({block:'center',behavior:'instant'})
+    show(target)
+  }else if(['Epersona','e-persona'].includes(id))$('#epersona').scrollIntoView()
+  else if(id==='robotics')$('[data-project="rirolab-vla"]').scrollIntoView()
+  else if(['archive','featured'].includes(id))$('#projects').scrollIntoView()
 }
-$('dialog').addEventListener('close',()=>{
- if(!$('dialog').open&&projects.some(p=>'#'+p.id===location.hash)){
-   const prev=history.state?.previous
-   if(typeof prev==='string')history.back()
-   else history.replaceState(null,'',location.pathname+location.search)
- }
+dialog.addEventListener('close',()=>{
+  if(dialog.open||!projectById(location.hash.slice(1)))return
+  if(typeof history.state?.previous==='string')history.back()
+  else history.replaceState(null,'',location.pathname+location.search)
 })
 window.addEventListener('hashchange',route)
+render()
 route()

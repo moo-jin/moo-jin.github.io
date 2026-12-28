@@ -1,78 +1,117 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="신무진 · KAIST. 삼성생명 라이프놀로지 랩 3기 최우수상 수상작 E-Persona와 음성 지시를 수행하는 로봇, AAAI 2027 채택 논문을 소개합니다."><title>신무진 · Mujin Shin — AI Agents & Robotics</title>
-<link rel="icon" href="mark.svg"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=research3">
-<script defer src="data.js?v=research4"></script><script defer src="app.js?v=research3"></script></head>
+<meta name="description" content="신무진 · KAIST. 삼성생명 라이프놀로지 랩 3기 최우수상 수상작 E-Persona와 음성 지시를 수행하는 로봇, AAAI 2027 채택 논문을 소개합니다."><title>신무진 · Mujin Shin — AI Agents &amp; Efficient ML</title>
+<meta property="og:title" content="신무진 · Mujin Shin — AI Agents &amp; Efficient ML">
+<meta property="og:description" content="E-Persona 기업 시뮬레이터, 음성으로 움직이는 로봇, 언어 모델 평가와 추론 효율 연구">
+<meta property="og:image" content="https://moo-jin.github.io/epersona/river.png">
+<meta property="og:url" content="https://moo-jin.github.io/">
+<link rel="icon" href="mark.svg"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=work2">
+<script defer src="data.js?v=work2"></script><script defer src="app.js?v=work2"></script></head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56v-2.17c-3.24.7-3.91-1.37-3.91-1.37-.53-1.33-1.3-1.69-1.3-1.69-1.06-.72.08-.7.08-.7 1.17.09 1.78 1.2 1.78 1.2 1.05 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.84 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.59.24 2.77.12 3.07.74.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
 <symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2Zm8 0v6h5M8 12h7m-7 4h7"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="award" viewBox="0 0 24 24"><path d="M6.5 3h11v5c0 9-11 9-11 0ZM6 5H2c0 4 1.5 6 5.3 6M18 5h4c0 4-1.5 6-5.3 6M12 15v5m-5 1h10"/></symbol>
 </defs></svg>
-<header><div class="wrap bar">
-<a class="brand" href="#top"><img src="mark.svg" alt="">Mujin Shin</a>
-<nav aria-label="Sections"><a href="#experience" data-en="Experience">경력</a><a href="#publications" data-en="Papers">논문</a><a href="#research" data-en="Research">연구 과제</a><a href="#projects" data-en="Projects">프로젝트</a><button id="lang" lang="en" aria-label="English">EN</button></nav>
-</div></header>
+<header class="wrap">
+<a class="brand" href="#top"><img src="mark.svg" width="30" height="25" alt="">Mujin Shin</a>
+<nav aria-label="Sections">
+<a href="#projects" data-en="Projects">프로젝트</a>
+<a href="#research" data-en="Research">연구</a>
+<a href="#education" data-en="About">소개</a>
+<button type="button" id="lang" lang="en" aria-label="English">EN</button>
+</nav></header>
 <main class="wrap">
-<section class="hero"><div class="profile">
-<div class="micro">AI Agents &amp; Robotics</div>
-<h1 id="name">신무진 <span>Mujin Shin</span></h1>
-<p class="degree" data-en="KAIST · Electrical Engineering & Computer Science">KAIST 전기및전자공학부 · 전산학부 복수전공</p>
-<div class="actions"><a class="btn primary" href="Mujin-Shin-CV.pdf?v=research8" download><svg><use href="#file"/></svg><span data-en="Download CV">CV 다운로드</span></a>
-<a class="btn" href="https://github.com/moo-jin" target="_blank" rel="noopener"><svg><use href="#git"/></svg>GitHub</a></div>
+<section class="intro" aria-labelledby="name">
+<div><h1 id="name">신무진 <span>Mujin Shin</span></h1>
+<p class="degree" data-en="KAIST · Electrical Engineering and Computer Science">KAIST 전기및전자공학부 · 전산학부 복수전공</p></div>
+<div class="reach"><div class="focus">AI Agents <span>·</span> Efficient ML</div>
+<div class="contact">
+<a href="mailto:frank0216@kaist.ac.kr" title="frank0216@kaist.ac.kr"><svg><use href="#mail"/></svg>Email</a>
+<a href="https://github.com/moo-jin" target="_blank" rel="noopener"><svg><use href="#git"/></svg>GitHub</a>
+<a href="Mujin-Shin-CV.pdf?v=research8" download><svg><use href="#file"/></svg><span data-en="Download CV">CV 다운로드</span></a>
+</div></div></section>
+<section id="projects">
+<h2 data-en="Featured projects">주요 프로젝트</h2>
+<div id="epersona" class="feature">
+<div class="film">
+<button type="button" id="watch" aria-haspopup="dialog">
+<img src="epersona/river.png" fetchpriority="high" alt="">
+<span class="play"><span class="play-icon" aria-hidden="true"></span><span data-en="Watch demo">시연 영상 보기</span><time datetime="PT27S">0:27</time></span>
+</button>
 </div>
-<a class="spotlight" href="https://www.lifenologylab.co.kr/project/project3_Prediction_3.php" target="_blank" rel="noopener">
-<img src="epersona/river.png" alt="" fetchpriority="high">
-<span class="spot-copy"><span class="eyebrow" data-en="Lifenology Lab · Top Excellence Award">라이프놀로지 랩 3기 · 최우수상</span><strong>E-Persona</strong><span data-en="Multi-agent simulation of financial markets">기업의 의사결정으로 금융시장을 시뮬레이션하는 AI 에이전트</span></span>
-<span class="watch" data-en="Official project page">공식 프로젝트 보기</span>
-</a></section>
-<section id="experience">
-<div class="heading"><h2 data-en="Research Experience">연구 경력</h2><span class="sub" data-en="Research internships">Research Experience</span></div>
-<div class="job"><span class="dates" data-en="Jan – Jul 2026">2026.01 – 2026.07</span>
-<div><h3>MLVLAB <span data-en="Research intern">연구 인턴</span></h3>
-<p>Machine Learning &amp; Vision Lab<br><span data-en="Advisor">지도교수</span> · Prof. Hyunwoo J. Kim</p></div>
-<a href="#block-diffusion-llm" data-en="View project">연구 과제 보기</a></div>
-<div class="job"><span class="dates" data-en="Aug – Dec 2025">2025.08 – 2025.12</span>
-<div><h3>RIRO Lab <span data-en="Research intern">연구 인턴</span></h3>
-<p>Robust Intelligence &amp; Robotics Laboratory<br><span data-en="Advisor">지도교수</span> · Prof. Deahyung Park</p></div>
-<a href="#rirolab-vla" data-en="View project">연구 과제 보기</a></div>
-</section>
-<section id="publications">
-<div class="heading"><h2 data-en="Publications">논문</h2><span class="sub" data-en="Conference papers">Publications</span></div>
-<div class="paper" id="hpd">
-<div class="venue"><b>AAAI 2027</b><span data-en="Accepted">채택</span></div>
-<div><h3 lang="en"><a href="hpd/" target="_blank" rel="noopener">Hysteresis Parallel Decoding for Diffusion Large Language Models</a></h3>
-<p class="authors" lang="en">Sehyung Kim, <strong>Mujin Shin</strong>, Sanghyeok Lee, Jihwan Park, Sung-Sik Cho, Sungwook Choi, Hyunwoo J. Kim</p>
-<div class="paper-links"><span data-en="Second author">제2저자</span><a href="hpd/" target="_blank" rel="noopener" data-en="Project page">논문 홈페이지</a></div>
+<div class="story">
+<div class="metadata"><span data-en="KAIST · Team of 3">KAIST · 3인 팀</span><span data-en="Jun – Aug 2026">2026.06 – 08</span></div>
+<h3 lang="en">E-Persona</h3>
+<a class="award" href="https://www.lifenologylab.co.kr/project/project3_Prediction_3.php" target="_blank" rel="noopener"><svg><use href="#award"/></svg><span data-en="Top Excellence Award · Samsung Life, Lifenology Lab">삼성생명 라이프놀로지 랩 3기 최우수상</span><svg><use href="#arrow"/></svg></a>
+<p data-en="How do chipmakers and their customers respond to a shortage of high-bandwidth memory? Each company has its own AI agent that responds to the others’ decisions.">HBM 공급이 부족해지면 제조사와 고객사는 어떤 선택을 할까요? 각 기업을 맡은 AI 에이전트가 서로의 결정에 반응하는 과정을 보여줍니다.</p>
+<p data-en="I built the simulator and web interface, then linked company records across runs so the system could reuse past analyses.">기업별 시뮬레이터와 웹 UI를 개발했습니다. 같은 기업의 여러 이름을 하나의 ID로 묶어 분석 기록을 이어 쓸 수 있게 했습니다.</p>
+<div class="links">
+<a data-ep href="epersona/#demo" target="_blank" rel="noopener" data-en="Explore examples">예시 시나리오</a>
+<a href="https://github.com/moo-jin/Epersona" target="_blank" rel="noopener" data-en="Code">코드</a>
+<button type="button" id="architecture" aria-expanded="false" aria-controls="system" data-en="How it works">구현 과정</button></div>
+</div>
+<div id="system" hidden>
+<div><h4 data-en="How the agents interact">에이전트가 의사결정하는 과정</h4>
+<ol class="flow"><li data-en="Market event">시장 사건 입력</li><li data-en="Company profiles">기업별 자료 검색</li><li data-en="Agent decisions">에이전트별 결정</li><li data-en="Next round">다음 라운드</li></ol>
+<p data-en="Each agent draws on public information about one company. Its decisions change the conditions that others face in the next round. The interactive examples use scenarios written by our team.">공개 자료로 기업의 목표와 제약을 정하고, 각 기업의 결정이 다음 라운드의 시장 조건에 반영되도록 했습니다. 체험용 시나리오는 팀에서 작성한 예시입니다.</p>
+<p class="stack">Python · OpenAI API · Pydantic · JavaScript</p></div>
+<div><h4 data-en="Keeping company records consistent">같은 회사의 이름이 달라져도 기록을 찾으려면</h4>
+<p data-en="I mapped company names and aliases to stable IDs and linked companies to events in a wiki. In one HBM supply run, all eight company simulations were reused from the cache and 18 wiki pages were generated.">기업명과 별칭을 하나의 ID에 연결하고 기업과 사건을 위키로 묶었습니다. HBM 공급 시나리오를 한 차례 실행했을 때 기업 8곳의 시뮬레이션을 모두 캐시에서 재사용하고 위키 18쪽을 생성했습니다.</p>
+<div class="links"><a href="https://github.com/moo-jin/Epersona/blob/mj_db/output/wiki-first-run-report.md" data-en="Run log">실행 기록</a><a href="https://github.com/moo-jin/Epersona/tree/mj_db" data-en="My branch">구현 브랜치</a></div></div>
+</div>
+</div>
+<div class="feature" id="robot">
+<figure class="robot-figure">
+<div class="robot-photo"></div>
+<figcaption><div class="steps"></div><small data-en="EE405 course materials">EE405 강의 자료</small></figcaption>
+</figure>
+<div class="story">
+<div class="metadata"><span data-en="EE405 · Team of 3">EE405 · 3인 팀</span><span data-en="Fall 2025">2025 가을</span></div>
+<h3 data-en="Voice-controlled delivery robot">음성으로 움직이는 배달 로봇</h3>
+<blockquote data-en="“Move the cube by the dog photo to the cat photo, then come back.”">“강아지 사진 앞의 큐브를 고양이 사진 앞으로 옮기고 돌아와.”</blockquote>
+<p data-en="I built the speech input and task planner. Whisper transcribes the request, and Gemini uses the transcript and camera images to plan how the robot will find, pick up and deliver the cube. ROS 2 executes the plan.">음성 입력과 작업 계획을 맡았습니다. Whisper가 받아쓴 명령과 카메라 영상을 Gemini에 전달해 큐브를 찾고, 집고, 옮기는 순서로 나눈 뒤 ROS 2의 주행·조작 모듈에 연결했습니다.</p>
+<div class="links"><a data-project="ee405-cube-delivery" href="#ee405-cube-delivery" data-en="View project">프로젝트 자세히</a><a href="Mujin-Shin-Portfolio.pdf?v=cv2026c#page=3" target="_blank" rel="noopener" data-en="Project brief (KO)">발표 요약 PDF</a></div>
+</div></div>
+<div class="feature judge">
+<a href="#llm-judge" data-project="llm-judge" class="chart"><img src="language.png" width="650" height="330" loading="lazy" alt="HelpSteer 3 · LLM-as-a-Judge"></a>
+<div class="story">
+<div class="metadata"><span data-en="CS470 · Team">CS470 · 팀 프로젝트</span><span data-en="Spring 2025">2025 봄</span></div>
+<h3 data-en="Language bias in LLM judges">언어에 따라 달라지는 LLM의 판단</h3>
+<p data-en="Does a model prefer a different answer when the same question is translated? I prepared translated response pairs, checked their meaning through back-translation and compared three models’ choices with human preferences.">같은 답변도 언어를 바꾸면 평가가 달라질까요? HelpSteer 3의 답변 쌍을 번역하고 역번역으로 의미를 확인한 뒤, 세 모델의 선택을 사람의 선호와 비교했습니다.</p>
+<p data-en="All three models showed language bias. Attention patterns alone did not explain the differences.">세 모델 모두에서 언어 편향이 나타났고, 어텐션 패턴만으로는 그 차이를 설명하기 어려웠습니다.</p>
+<div class="links"><a href="#llm-judge" data-project="llm-judge" data-en="Experiment and results">실험과 결과</a></div>
 </div></div>
 </section>
 <section id="research">
-<div class="heading"><h2 data-en="Research Projects">연구 과제</h2><span class="sub" data-en="MLVLAB &amp; RIRO Lab">Research Projects</span></div>
-<div class="cards"></div></section>
-<section id="projects"><div class="heading"><h2 data-en="Selected Projects">주요 프로젝트</h2><span class="sub" data-en="Competition &amp; coursework">Selected Projects</span></div>
-<div id="epersona" class="case">
-<div class="evidence">
-<div class="metadata"><b data-en="Team project">팀 프로젝트</b><span data-en="Jun – Aug 2026">2026.06 – 2026.08</span></div>
-<h3><a href="https://www.lifenologylab.co.kr/project/project3_Prediction_3.php" target="_blank" rel="noopener">E-Persona</a></h3>
-<p class="award" data-en="Top Excellence Award · Samsung Life Insurance, Lifenology Lab 2026">삼성생명 라이프놀로지 랩 3기 최우수상</p>
-<p data-en="When a market event occurs, agents representing suppliers, customers and competitors respond to each other over several rounds.">시장에 변화가 생기면 공급사, 고객사, 경쟁사를 맡은 에이전트들이 서로의 결정에 어떻게 반응하는지 라운드별로 보여줍니다.</p>
-<div class="tags"><span>Python</span><span>OpenAI API</span><span>Pydantic</span><span>JavaScript</span></div>
-<div class="actions"><a class="btn primary" href="https://www.lifenologylab.co.kr/project/project3_Prediction_3.php" target="_blank" rel="noopener" data-en="Official project">공식 프로젝트</a><a class="btn" data-ep href="epersona/#demo" data-en="Demo">데모</a><a class="btn" href="https://github.com/moo-jin/Epersona" data-en="Code">코드</a></div>
-</div>
-<div class="memory">
-<h4 data-en="How do we keep context when a company’s name changes?">같은 기업을 다르게 불러도 이전 분석을 이어가려면?</h4>
-<p data-en="I mapped aliases to a single company ID and linked company and event pages in a wiki. With those IDs in the cache keys, past simulations remained available across runs.">기업명과 별칭을 하나의 ID로 통합하고 기업과 사건을 위키에서 서로 연결했습니다. 이 ID를 캐시 키에 활용해 표기가 달라져도 이전 분석 결과를 다시 쓸 수 있게 했습니다.</p>
-<p data-en="In one HBM supply scenario, the system reused all eight company simulations and generated 18 wiki pages.">HBM 공급 시나리오를 한 차례 실행했을 때 기업 8곳의 시뮬레이션 결과를 모두 재사용하고 위키 18쪽을 생성했습니다.</p>
-<a href="https://github.com/moo-jin/Epersona/blob/mj_db/output/wiki-first-run-report.md" data-en="Read the run report">실행 기록 보기</a>
-</div></div>
-<div class="course-list"></div></section>
-<section id="education"><div class="heading"><h2 data-en="Education & skills">학력과 기술</h2><span class="sub" data-en="KAIST">Education</span></div>
-<div class="study-grid"><div><h3>KAIST</h3>
-<p data-en="B.S. candidate · Electrical Engineering and Computer Science, double major">학사과정 · 전기및전자공학부, 전산학부 복수전공</p>
-<span class="period" data-en="Mar 2020 – Present">2020.03 – 현재</span><h4 data-en="Research interests">관심 연구 분야</h4><div class="tags"><span>AI Agent</span><span>Efficient ML</span><span>VLA</span></div></div>
-<div><h4 data-en="Selected coursework">주요 이수 과목</h4><p data-en="AI Foundation Models: Theory and Practice, Deep Learning for Image Retrieval, Introduction to Deep Learning, Introduction to Artificial Intelligence, Diffusion and Flow Models, Introduction to Optimization, Probability and Statistics">AI 파운데이션 모델 이론과 실습, 심층 학습 기반 이미지 검색, 딥러닝개론, 인공지능개론, 확산 및 흐름 모델, 최적화개론, 확률과 통계</p><h4 data-en="Tools">기술</h4><div class="tags"><span>Python</span><span>JavaScript</span><span>C</span><span>PyTorch</span><span>ROS 2</span></div></div></div>
+<h2 id="experience" data-en="Research experience">연구 경력</h2>
+<div class="appointments"></div></section>
+<section id="publications">
+<h2 data-en="Publications">논문</h2>
+<div id="hpd" class="paper">
+<div class="metadata"><b>AAAI 2027</b><span data-en="Accepted · Second author">채택 · 제2저자</span></div>
+<div><h3><a href="hpd/">Hysteresis Parallel Decoding for Diffusion Large Language Models</a></h3>
+<p class="authors">Sehyung Kim, <strong>Mujin Shin</strong>, Sanghyeok Lee, Jihwan Park, Sung-Sik Cho, Sungwook Choi, Hyunwoo J. Kim</p>
+<p data-en="HPD estimates how much one token affects another to decide which tokens a diffusion model can reveal together.">토큰 간 간섭을 추정해 확산 언어 모델이 한 번에 확정할 수 있는 토큰을 고르는 방법입니다.</p>
+<table class="metrics"><caption>LLaDA-1.5 · GSM8K</caption><thead><tr><th data-en="Decoding">디코딩 방식</th><th data-en="Model evaluations">모델 평가 횟수</th><th data-en="Accuracy">정확도</th></tr></thead><tbody><tr><td>Vanilla</td><td>256</td><td>80.52%</td></tr><tr><td>HPD</td><td>49</td><td>81.58%</td></tr></tbody></table>
+<div class="links"><a href="hpd/" data-en="Paper website">논문 홈페이지</a><a href="hpd/hpd.bib">BibTeX</a></div>
+</div></div></section>
+<section id="other"><h2 data-en="Other projects">기타 프로젝트</h2><div class="other-list"></div></section>
+<section id="education">
+<h2 data-en="Education &amp; skills">학력과 기술</h2>
+<div class="about">
+<div><h3>KAIST</h3><p data-en="B.S. candidate · Electrical Engineering and Computer Science, double major">학사과정 · 전기및전자공학부, 전산학부 복수전공</p><span class="period" data-en="Mar 2020 – Present">2020.03 – 현재</span></div>
+<div><h4 data-en="Research interests">관심 분야</h4><p>AI Agents · Efficient ML · VLA</p><h4 data-en="Tools">개발 도구</h4><p>Python · JavaScript · C · PyTorch · ROS 2</p></div></div>
 </section></main>
-<footer class="wrap"><span data-en="Mujin Shin · AI Agents & Robotics">신무진 · AI Agents &amp; Robotics</span><a href="https://github.com/moo-jin/moo-jin.github.io" data-en="Site source">웹사이트 소스</a><a href="#top" data-en="Back to top ↑">맨 위로 ↑</a></footer>
-<dialog aria-labelledby="detail"><div class="top"><strong data-en="Project details">프로젝트 상세</strong><button id="dismiss" aria-label="닫기"><svg><use href="#close"/></svg></button></div><article></article></dialog>
+<footer class="wrap"><a href="mailto:frank0216@kaist.ac.kr">frank0216@kaist.ac.kr</a><a href="https://github.com/moo-jin/moo-jin.github.io" data-en="Site source">웹사이트 소스</a><a href="#top" data-en="Back to top ↑">맨 위로 ↑</a></footer>
+<dialog id="movie" aria-labelledby="movie-name"><div class="top"><strong id="movie-name" data-en="E-Persona · HBM supply demo">E-Persona · HBM 공급 시나리오 시연</strong><button id="stop" aria-label="닫기"><svg><use href="#close"/></svg></button></div>
+<video muted controls playsinline preload="none" poster="epersona/river.png" src="epersona-demo.mp4"></video>
+<a id="fallback" hidden href="epersona-demo.mp4" download data-en="Download video">시연 영상 다운로드</a>
+<p data-en="Team demo, edited for length · Silent. Select an HBM scenario, explore supply relationships, then compare company responses.">팀 시연 영상 편집본 · 무음. HBM 시나리오 선택부터 공급망 탐색, 기업별 대응 비교까지 보여줍니다.</p>
+</dialog>
+<dialog id="project" aria-labelledby="detail"><div class="top"><strong data-en="Project details">프로젝트 상세</strong><button id="dismiss" aria-label="닫기"><svg><use href="#close"/></svg></button></div><article></article></dialog>
 </body></html>

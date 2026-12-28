@@ -2,6 +2,7 @@ const projects = [
   {
     "id": "block-diffusion-llm",
     "org": "MLVLAB",
+    "internship": ["2026.01 – 2026.07", "Jan – Jul 2026"],
     "unit": "Machine Learning & Vision Lab",
     "lab": "https://mlv.kaist.ac.kr/",
     "advisor": "Hyunwoo J. Kim",
@@ -19,8 +20,8 @@ const projects = [
     "stack": "Fast-dLLM v2 · AdaBlock · GSM8K",
     "page": 5,
     "summary": [
-      "확산 언어 모델이 한 번에 생성할 토큰 수를 문장부호에 맞춰 조절하면 글을 더 빨리 생성할 수 있을지 실험했습니다. 고정 길이 방식과 정답 수는 같았지만, 문제당 평균 1초가 더 걸렸습니다.",
-      "I tested whether a diffusion language model could generate text faster by ending token blocks at punctuation. Accuracy stayed the same, but each problem took one second longer on average."
+      "확산 언어 모델이 한 번에 생성할 토큰 수를 문장부호에 맞춰 조절하면 글을 더 빨리 생성할 수 있을지 실험했습니다. 두 방식 모두 GSM8K 60문항 중 54개를 맞혔고, 경계를 찾는 데 문제당 평균 1초가 더 걸렸습니다.",
+      "I tested whether a diffusion language model could generate text faster by ending token blocks at punctuation. Both methods solved 54 of 60 GSM8K problems. Adaptive blocks took one extra second per problem on average."
     ],
     "work": [
       "확산 언어 모델은 여러 토큰을 한 블록으로 묶어 병렬로 생성합니다. 블록 길이가 고정돼 있으면 문장 중간에서 블록이 끝나 다음 단어를 예측할 수 있어도 앞 블록이 완성될 때까지 기다려야 합니다. Fast-dLLM v2 7B에서 토큰별 예측 신뢰도를 바탕으로 마침표, 쉼표, 줄바꿈에서 블록을 끝내도록 했습니다. 적절한 경계가 없으면 기존의 32토큰을 유지했습니다.",

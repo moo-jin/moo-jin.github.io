@@ -3,24 +3,40 @@
 [Homepage](https://moo-jin.github.io/) · [CV (English)](https://moo-jin.github.io/Mujin-Shin-CV.pdf?v=research8) · [Portfolio PDF (Korean)](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c) · [GitHub](https://github.com/moo-jin)
 
 KAIST · Electrical Engineering and Computer Science, double major
-Research interests · AI Agent, Efficient ML, VLA
+Research interests · AI Agents, Efficient ML, VLA
 
-**[E-Persona](https://www.lifenologylab.co.kr/project/project3_Prediction_3.php)** · [Demo](https://moo-jin.github.io/epersona/?lang=en#demo) · [Code](https://github.com/moo-jin/Epersona)
+## Featured Projects
+
+### [E-Persona · Multi-agent simulation](https://www.lifenologylab.co.kr/project/project3_Prediction_3.php)
+
+Jun – Aug 2026 · KAIST team of three
+
+**Top Excellence Award** · Samsung Life Insurance, Lifenology Lab, Cohort 3 · Sep 2026
+
+I built the simulator and web UI for agents that model how companies respond to market events and to each other’s decisions.
+
+[Demo video · 27 s](https://moo-jin.github.io/epersona-demo.mp4) · [Interactive examples](https://moo-jin.github.io/epersona/?lang=en#demo) · [Code](https://github.com/moo-jin/Epersona) · [Run report](https://github.com/moo-jin/Epersona/blob/mj_db/output/wiki-first-run-report.md) · [Portfolio, page 2](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=2)
+
+### [EE405 · LLM-guided cube delivery](https://moo-jin.github.io/#ee405-cube-delivery)
+
+Fall 2025 · Team
+
+I translated spoken instructions into actions to find, pick up and deliver a cube, then return to the start.
+
+[Portfolio, page 3](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=3)
+
+### [CS470 · Language bias in LLM judges](https://moo-jin.github.io/#llm-judge)
+
+Spring 2025 · Team
+
+We compared three models’ judgments with human preferences across languages.
+
+[Portfolio, page 4](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=4)
 
 ## Research Experience
 
 - **[MLVLAB](https://mlv.kaist.ac.kr/)** · Research intern, Jan – Jul 2026 · Advisor Prof. Hyunwoo J. Kim
 - **[RIRO Lab](https://rirolab.kaist.ac.kr/)** · Research intern, Aug – Dec 2025 · Advisor Prof. Deahyung Park
-
-## Publications
-
-### [Hysteresis Parallel Decoding for Diffusion Large Language Models](https://moo-jin.github.io/hpd/)
-
-Sehyung Kim, **Mujin Shin**, Sanghyeok Lee, Jihwan Park, Sung-Sik Cho, Sungwook Choi, Hyunwoo J. Kim
-
-AAAI 2027 · Accepted · Second author · [Coauthor’s record](https://jihwanp.github.io/publication/2027-hysteresis-parallel-decoding) · [BibTeX](https://moo-jin.github.io/hpd/hpd.bib)
-
-## Research Projects
 
 ### [MLVLAB · Adaptive Block Diffusion](https://moo-jin.github.io/#block-diffusion-llm)
 
@@ -38,39 +54,21 @@ I built a pipeline to test whether a robot could align a peg with a hole before 
 
 [Portfolio, page 6](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=6)
 
-## Selected Projects
+## Publications
 
-### [E-Persona · Multi-agent simulation](https://www.lifenologylab.co.kr/project/project3_Prediction_3.php)
+### [Hysteresis Parallel Decoding for Diffusion Large Language Models](https://moo-jin.github.io/hpd/)
 
-Jun – Aug 2026 · KAIST team of three
+Sehyung Kim, **Mujin Shin**, Sanghyeok Lee, Jihwan Park, Sung-Sik Cho, Sungwook Choi, Hyunwoo J. Kim
 
-**Top Excellence Award** · Samsung Life Insurance, Lifenology Lab, Cohort 3 · Sep 2026
+AAAI 2027 · Accepted · Second author · [Coauthor’s record](https://jihwanp.github.io/publication/2027-hysteresis-parallel-decoding) · [BibTeX](https://moo-jin.github.io/hpd/hpd.bib)
 
-I built the simulator and web UI for agents that model how companies respond to market events and to each other’s decisions.
-
-[Run report](https://github.com/moo-jin/Epersona/blob/mj_db/output/wiki-first-run-report.md) · [Portfolio, page 2](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=2)
-
-### [EE405 · LLM-guided cube delivery](https://moo-jin.github.io/#ee405-cube-delivery)
-
-Fall 2025 · Team
-
-I translated spoken instructions into actions to find, pick up and deliver a cube, then return to the start.
-
-[Portfolio, page 3](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=3)
+## Other Projects
 
 ### [CS492C · Stage-controlled diffusion](https://moo-jin.github.io/#stage-diffusion)
 
 Fall 2025 · Team
 
 We controlled a character’s evolution with one continuous value while keeping the text prompt fixed.
-
-[Portfolio, page 4](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=4)
-
-### [CS470 · Language bias in LLM judges](https://moo-jin.github.io/#llm-judge)
-
-Spring 2025 · Team
-
-We compared three models’ judgments with human preferences across languages.
 
 [Portfolio, page 4](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=4)
 
@@ -89,8 +87,8 @@ Python · C · JavaScript · PyTorch · OpenAI API · Pydantic · Whisper · ROS
 
 ## Site
 
-GitHub Pages serves the root of the main branch. Korean and English descriptions are in [data.js](data.js). Preview locally with `python -m http.server 8080 --bind 127.0.0.1`.
+GitHub Pages serves the root of the main branch. Korean and English descriptions are in [index.html](index.html) and [data.js](data.js). Preview locally with `python -m http.server 8080 --bind 127.0.0.1`.
 
-The peg insertion material comes from RIRO Lab meeting slides. The mobile robot photos were credited to EE405 lecture materials in the Team 8 presentation. The other figures come from the CS492C and CS470 team posters and the CS371 evaluation notebook.
+The silent E-Persona clip is edited from the team’s competition demo. The interactive scenarios are illustrative examples written by the team. The peg insertion material comes from RIRO Lab meeting slides. The mobile robot photos were credited to EE405 lecture materials in the Team 8 presentation. The other figures come from the CS492C and CS470 team posters and the CS371 evaluation notebook.
 
 [Pretendard license](pretendard-license.txt)
