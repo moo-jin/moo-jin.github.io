@@ -6,8 +6,8 @@
 <meta property="og:description" content="E-Persona 기업 시뮬레이터, 음성으로 움직이는 로봇, 언어 모델 평가와 추론 효율 연구">
 <meta property="og:image" content="https://moo-jin.github.io/epersona/river.png">
 <meta property="og:url" content="https://moo-jin.github.io/">
-<link rel="icon" href="mark.svg"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=work2">
-<script defer src="data.js?v=work2"></script><script defer src="app.js?v=work2"></script></head>
+<link rel="icon" href="mark.svg"><link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=ee405v1">
+<script defer src="data.js?v=work2"></script><script defer src="app.js?v=ee405v1"></script></head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56v-2.17c-3.24.7-3.91-1.37-3.91-1.37-.53-1.33-1.3-1.69-1.3-1.69-1.06-.72.08-.7.08-.7 1.17.09 1.78 1.2 1.78 1.2 1.05 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.84 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.59.24 2.77.12 3.07.74.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
@@ -75,7 +75,7 @@
 <h3 data-en="Voice-controlled delivery robot">음성으로 움직이는 배달 로봇</h3>
 <blockquote data-en="“Move the cube by the dog photo to the cat photo, then come back.”">“강아지 사진 앞의 큐브를 고양이 사진 앞으로 옮기고 돌아와.”</blockquote>
 <p data-en="I built the speech input and task planner. Whisper transcribes the request, and Gemini uses the transcript and camera images to plan how the robot will find, pick up and deliver the cube. ROS 2 executes the plan.">음성 입력과 작업 계획을 맡았습니다. Whisper가 받아쓴 명령과 카메라 영상을 Gemini에 전달해 큐브를 찾고, 집고, 옮기는 순서로 나눈 뒤 ROS 2의 주행·조작 모듈에 연결했습니다.</p>
-<div class="links"><a data-project="ee405-cube-delivery" href="#ee405-cube-delivery" data-en="View project">프로젝트 자세히</a><a href="Mujin-Shin-Portfolio.pdf?v=cv2026c#page=3" target="_blank" rel="noopener" data-en="Project brief (KO)">발표 요약 PDF</a></div>
+<div class="links"><a data-project="ee405-cube-delivery" href="#ee405-cube-delivery" data-en="View project">프로젝트 자세히</a><a href="ee405/EE405-Team8-Physical-AI.pdf" data-slides aria-haspopup="dialog" data-en="Presentation · 19 slides">발표 자료 보기 · 19장</a></div>
 </div></div>
 <div class="feature judge">
 <a href="#llm-judge" data-project="llm-judge" class="chart"><img src="language.png" width="650" height="330" loading="lazy" alt="HelpSteer 3 · LLM-as-a-Judge"></a>
@@ -114,4 +114,18 @@
 <p data-en="Team demo, edited for length · Silent. Select an HBM scenario, explore supply relationships, then compare company responses.">팀 시연 영상 편집본 · 무음. HBM 시나리오 선택부터 공급망 탐색, 기업별 대응 비교까지 보여줍니다.</p>
 </dialog>
 <dialog id="project" aria-labelledby="detail"><div class="top"><strong data-en="Project details">프로젝트 상세</strong><button id="dismiss" aria-label="닫기"><svg><use href="#close"/></svg></button></div><article></article></dialog>
+<dialog id="slides" aria-labelledby="slides-title">
+  <div class="top"><strong id="slides-title">EE405 · Team 8 · Physical AI</strong>
+    <button id="slides-close" aria-label="닫기"><svg><use href="#close"/></svg></button>
+  </div>
+  <div class="slide-stage"><img id="slide-image" width="1920" height="1080" alt=""></div>
+  <div class="slide-tools">
+    <a href="ee405/EE405-Team8-Physical-AI.pdf" target="_blank" rel="noopener"><svg><use href="#file"/></svg><span data-en="Full PDF">원본 PDF</span></a>
+    <div class="slide-controls">
+      <button id="slide-prev" aria-label="이전 슬라이드">←</button>
+      <output id="slide-number" aria-live="polite"></output>
+      <button id="slide-next" aria-label="다음 슬라이드">→</button>
+    </div>
+  </div>
+</dialog>
 </body></html>

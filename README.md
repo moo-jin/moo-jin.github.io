@@ -23,7 +23,7 @@ Fall 2025 · Team
 
 I translated spoken instructions into actions to find, pick up and deliver a cube, then return to the start.
 
-[Portfolio, page 3](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=3)
+[Team 8 presentation · 19 slides (PDF)](https://moo-jin.github.io/ee405/EE405-Team8-Physical-AI.pdf) · [Portfolio, page 3](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=3)
 
 ### [CS470 · Language bias in LLM judges](https://moo-jin.github.io/#llm-judge)
 

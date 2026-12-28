@@ -215,3 +215,24 @@ nav{gap:16px}
 .contact svg{width:16px}
 }
 @media(prefers-reduced-motion:reduce){.play-icon{transition:none}}
+/* EE405 presentation */
+#slides{width:min(95vw,1240px,calc((98dvh - 120px) * 16 / 9));max-width:98vw;max-height:98dvh}
+#slides .top,.slide-tools{height:54px;padding:0 16px}
+.slide-stage{background:#292929;touch-action:pan-y pinch-zoom}
+#slide-image{width:100%;height:auto;display:block;aspect-ratio:16/9;color:white;user-select:none}
+.slide-tools,.slide-controls,.slide-tools a{display:flex;align-items:center}
+.slide-tools{justify-content:space-between;font-size:.94rem}
+.slide-tools a{gap:5px;color:var(--green);font-weight:610}
+#slides button{width:44px;height:44px;display:grid;place-items:center;font-size:1.45rem}
+#slides button:disabled{opacity:.27;cursor:default}
+#slides button:last-child{margin-right:-10px}
+#slide-number{min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-height:520px){
+ #slides{width:min(98vw,calc((99dvh - 84px) * 16 / 9))}
+ #slides .top,.slide-tools{height:39px}
+ #slides button{height:38px}
+}
+@media(max-width:500px){
+ #slides .top,.slide-tools{padding:0 12px;font-size:.87rem}
+ #slide-number{min-width:48px}
+}

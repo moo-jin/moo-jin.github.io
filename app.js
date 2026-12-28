@@ -43,7 +43,9 @@ function render(){
   $('#lang').textContent=tr('EN','KO')
   $('#lang').lang=tr('en','ko')
   $('#lang').setAttribute('aria-label',tr('English','한국어'))
-  for(const id of ['#dismiss','#stop'])$(id).setAttribute('aria-label',tr('닫기','Close'))
+  for(const id of ['#dismiss','#stop','#slides-close'])$(id).setAttribute('aria-label',tr('닫기','Close'))
+  $('#slide-prev').setAttribute('aria-label',tr('이전 슬라이드','Previous slide'))
+  $('#slide-next').setAttribute('aria-label',tr('다음 슬라이드','Next slide'))
   $('.appointments').innerHTML=projects.filter(p=>p.lab).map(entry).join('')
   $('.other-list').innerHTML=['stage-diffusion','exp-clip'].map(id=>entry(projectById(id))).join('')
   drawSteps()
@@ -74,6 +76,9 @@ function media(p){
 }
 function show(p){
   const pdf=`Mujin-Shin-Portfolio.pdf?v=cv2026c#page=${p.page}`
+  const materials=p.org==='EE405'
+    ? `<button class="btn primary" data-slides aria-haspopup="dialog">${svg('file')}${tr('발표 자료 보기 · 19장','Presentation · 19 slides')}</button>`
+    : link(pdf,svg('file')+tr('PDF '+p.page+'쪽','PDF · KO · p. '+p.page),true)
   const github=p.github?link(p.github,svg('git')+'GitHub')+link(p.github+'/blob/main/bd3lm/adablock_analyze.py',tr('분석 코드','Analysis code')):''
   $('article').innerHTML=`<div class="metadata"><b>${p.org}</b><span>${t(p.date)}</span></div>
     <h2 id="detail">${t(p.name)}</h2><p class="subtitle" lang="en">${p.subtitle}</p>
@@ -82,7 +87,7 @@ function show(p){
     <h4>${tr('담당한 작업','My work')}</h4><p>${t(p.work)}</p>
     ${p.scenes?'':media(p)}
     <h4>${tr('결과','Findings')}</h4><p>${t(p.result)}</p>
-    <p class="tech">${p.stack}</p><div class="actions">${link(pdf,svg('file')+tr('PDF '+p.page+'쪽','PDF · KO · p. '+p.page),true)}${github}${p.table?'':link(p.image,tr('원본 이미지','Full image'))}</div>`
+    <p class="tech">${p.stack}</p><div class="actions">${materials}${github}${p.table?'':link(p.image,tr('원본 이미지','Full image'))}</div>`
   if(p.scenes){
     const gallery=$('.gallery')
     gallery.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
@@ -101,7 +106,67 @@ function show(p){
 $('#lang').onclick=()=>{en=!en;localStorage.setItem('language',en?'en':'ko');render()}
 const dialog=$('#project')
 $('#dismiss').onclick=()=>dialog.close()
-for(const el of [movie,dialog])el.addEventListener('click',e=>{
+const slides=$('#slides')
+const pages=[
+  'Physical AI · EE405 Team 8',
+  'Contents',
+  'Part 1 · Physical AI',
+  'What is physical AI?',
+  'Physical AI and robotics',
+  'EE405 · Mapping, grasping, path planning and delivery',
+  'EE405 · Course instructors',
+  'Part 2 · Unified system architecture',
+  'From a user request and environment scan to a robot action sequence',
+  'Environment scan with SLAM and a vision-language model',
+  'Planning actions with the Gemini API',
+  'Navigation and grasping',
+  'Part 3 · Key components',
+  'Environment scan with Karto SLAM and MPPI',
+  'Task planning with Gemini 2.5 Flash and prompts',
+  'ICP pose estimation and inverse kinematics for pick and place',
+  'Part 4 · Future work',
+  'Suggestions for multi-arm manipulation',
+  'EE405 Team 8 · Thank you'
+]
+const slideImage=$('#slide-image')
+const slideSrc=i=>'ee405/'+String(i+1).padStart(2,'0')+'.jpg'
+let slide=0
+function displaySlide(index){
+  slide=Math.max(0,Math.min(pages.length-1,index))
+  slideImage.alt=pages[slide]
+  slideImage.src=slideSrc(slide)
+  $('#slide-number').textContent=(slide+1)+' / '+pages.length
+  $('#slide-prev').disabled=slide===0
+  $('#slide-next').disabled=slide===pages.length-1
+  if(slide+1<pages.length)new Image().src=slideSrc(slide+1)
+}
+$('#slides-close').onclick=()=>slides.close()
+$('#slide-prev').onclick=()=>displaySlide(slide-1)
+$('#slide-next').onclick=()=>displaySlide(slide+1)
+slides.addEventListener('keydown',e=>{
+  const target={ArrowLeft:slide-1,ArrowRight:slide+1,Home:0,End:pages.length-1}
+  if(!Object.hasOwn(target,e.key)||e.altKey||e.metaKey||e.ctrlKey)return
+  e.preventDefault()
+  displaySlide(target[e.key])
+})
+let start=null
+slideImage.addEventListener('touchstart',e=>{
+  start=e.touches.length===1?e.touches[0]:null
+},{passive:true})
+slideImage.addEventListener('touchend',e=>{
+  if(!start)return
+  const dx=e.changedTouches[0].clientX-start.clientX
+  const dy=e.changedTouches[0].clientY-start.clientY
+  if(Math.abs(dx)>Math.max(35,Math.abs(dy)*1.5))displaySlide(slide+(dx<0?1:-1))
+  start=null
+},{passive:true})
+document.addEventListener('click',e=>{
+  if(!e.target.closest('[data-slides]')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  displaySlide(0)
+  slides.showModal()
+})
+for(const el of [movie,dialog,slides])el.addEventListener('click',e=>{
   if(e.target!==el)return
   const r=el.getBoundingClientRect()
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)el.close()
