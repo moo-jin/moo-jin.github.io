@@ -10,10 +10,23 @@ const other={
   ProMetaR:[['https://github.com/mlvlab/ProMetaR','원본 저장소']],
   'RAG-project':[['https://github.com/moo-jin/RAG-project/commit/2ee228ba','기여 내역']]
 }
+function frame(p,i=0) {
+  const [label,asset,alt]=p.scenes[i]
+  if(p.id==='ee405-cube-delivery') return `<span class="shot ${asset}"><img src="${p.image}" alt="${i===3?p.alt:alt}"></span>`
+  return `<img class="experiment ${i===1?'trial':''}" src="${asset}" alt="${i===0?p.alt:alt}">`
+}
+function roboticsGallery(p) {
+  const start=p.id==='ee405-cube-delivery'?3:0
+  return `<figure class="gallery">
+    <div class="scene">${frame(p,start)}</div>
+    <div class="scene-nav" role="group" aria-label="실험 장면 선택">${p.scenes.map(([label],i)=>`<button type="button" data-scene="${i}" aria-pressed="${start===i}">${label}</button>`).join('')}</div>
+    <figcaption><span aria-live="polite">${p.scenes[start][2]}</span><small>${p.credit}</small></figcaption>
+  </figure>`
+}
 const projectCard=p=>`<button class="card" data-project="${p.id}">
-<div class="cover"><img src="${p.image}" alt=""></div>
+<div class="cover">${p.study?frame(p,p.id==='ee405-cube-delivery'?3:0):`<img src="${p.image}" alt="">`}</div>
 <div class="metadata">${p.study?p.role:p.cat}<i></i>${p.date.slice(0,4)}${lock(p)}</div>
-<h3>${p.name}</h3><p>${p.summary}</p><div class="tags">${tags(p)}</div></button>`
+<h3>${p.name}</h3><p>${p.summary}</p><div class="tags">${tags(p)}</div>${p.credit?`<span class="credit">${p.credit}</span>`:''}</button>`
 $('#featured .cards').innerHTML=projects.slice(0,3).map(projectCard).join('')
 $('.robots').innerHTML=projects.filter(p=>p.study).map(projectCard).join('')
 let active='전체'
@@ -28,7 +41,7 @@ function render(){
 }
 $('#q').oninput=render
 function show(p){
-  const sources=p.study?[["Mujin-Shin-Portfolio.pdf#page=3",svg('file')+'로보틱스 PDF']]:[[url(p),svg('git')+'GitHub'],...(p.path?[[url(p)+'/'+p.path,p.link]]:[]),...(other[p.id]||[])]
+  const sources=p.study?[["Mujin-Shin-Portfolio.pdf#page="+(p.id==='rirolab-vla'?3:4),svg('file')+'프로젝트 PDF'],[p.image,'원본 이미지']]:[[url(p),svg('git')+'GitHub'],...(p.path?[[url(p)+'/'+p.path,p.link]]:[]),...(other[p.id]||[])]
   const chart=p.id==='block-diffusion-llm'?`<table><caption>GSM8K 60문항 · NVIDIA L4</caption><thead><tr><th>생성 방식</th><th>정답 수</th><th>평균 시간</th></tr></thead><tbody><tr><td>고정 32토큰</td><td>54/60</td><td>4.3초</td></tr><tr><td>AdaBlock v2</td><td>54/60</td><td>5.3초</td></tr></tbody></table>`:''
   $('article').innerHTML=`<div class="metadata">${p.date}<i></i>${p.role}${lock(p)}</div><h2 id="detail">${p.name}</h2><p class="tech">${p.stack}</p>
   ${p.problem?`<h4>문제</h4><p>${p.problem}</p>`:''}
@@ -37,8 +50,17 @@ function show(p){
   ${p.note?`<aside>${p.note}</aside>`:''}<div class="actions">${sources.map(([href,name],i)=>link(href,name,i===0)).join('')}</div>
   `
   if(p.study){
-    const steps=p.id==='rirolab-vla'?['시연 수집','궤적 검토','접촉력 조정','재평가']:['음성 인식','작업 계획','이동·조작','복귀']
-    $('article .tech').insertAdjacentHTML('afterend','<ol class="steps">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>')
+    $('article .tech').insertAdjacentHTML('afterend',roboticsGallery(p))
+    const gallery=$('.gallery')
+    gallery.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+      const index=Number(btn.dataset.scene)
+      gallery.querySelectorAll('button').forEach(tab=>tab.setAttribute('aria-pressed',String(btn===tab)))
+      gallery.querySelector('.scene').innerHTML=frame(p,index)
+      const modal=$('dialog')
+      const shift=gallery.getBoundingClientRect().top-modal.getBoundingClientRect().top-67
+      if(shift < 0)modal.scrollTop+=shift
+      gallery.querySelector('figcaption span').textContent=p.scenes[index][2]
+    })
   }
   $('dialog').showModal()
   $('dialog').scrollTop=0
