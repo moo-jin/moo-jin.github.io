@@ -172,3 +172,9 @@ footer{gap:12px}footer span{width:100%}article h2{font-size:1.48rem}article p{fo
 @media(max-width:560px){.spotlight{min-height:236px;aspect-ratio:auto}.spot-copy{font-size:.94rem}.watch{font-size:.86rem}.profile .bio{margin:12px 0;font-size:1rem}.bar nav{gap:12px}.bar{height:62px}.job h3{font-size:1.21rem}.case h3{font-size:1.65rem}.brand img{width:24px}.brand{font-size:1rem}.brand,.bar nav a{white-space:nowrap}html[lang=en] .brand{font-size:0;gap:0}html[lang=en] .brand img{width:28px}.bar nav{font-size:.86rem}}
 @media(max-width:410px){.bar nav{font-size:.82rem;gap:10px}.brand{font-size:0;gap:0}.brand img{width:26px}h1{font-size:2.55rem}.spot-copy{font-size:.89rem}}
 @media(max-width:355px){.wrap{width:92%}.bar nav{font-size:.77rem;gap:8px}h1{font-size:2.28rem}.memory{padding:18px}}
+
+.spot-copy .eyebrow{letter-spacing:.035em;text-transform:none;font-size:.97rem;font-weight:685}
+.spotlight .watch{padding:9px 14px}
+.case .award{color:var(--green);font-weight:690;margin:0 0 12px}
+.case .actions{gap:8px}
+@media(max-width:560px){.spot-copy .eyebrow{font-size:.88rem}.case .btn{padding:10px 12px;font-size:.9rem}}

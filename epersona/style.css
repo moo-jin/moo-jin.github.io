@@ -124,3 +124,5 @@ body:has(dialog[open]),body:has(.wide){overflow:hidden}
 @media print{body:has(dialog[open]) #page,.dialogbar button,.controls,#language{display:none}body:has(dialog[open]),dialog[open]{overflow:visible;position:static;width:100%;height:auto;max-height:none;max-width:none}.sheet{padding:0}.dialogbar{position:static}.sheet p{font-size:11pt}.sheet h3{font-size:13pt;break-after:avoid}dialog::backdrop{background:white}}
 
 .back{position:absolute;top:35px;left:5%;color:#155748;font-size:1rem;font-weight:700}@media(max-width:720px){.back{top:14px}}
+
+header .award{display:inline-block;font-weight:620;font-size:1rem;line-height:1.5;color:#08624f;margin:8px auto 14px;text-decoration:underline;text-underline-offset:4px}

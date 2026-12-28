@@ -26,7 +26,7 @@ function card(p){
 function render(){
   document.documentElement.lang=en?'en':'ko'
   labels.forEach(el=>el.textContent=en?el.dataset.en:el.dataset.ko)
-  document.querySelectorAll('[data-ep]').forEach(a=>a.href='epersona/'+(en?'?lang=en':'')+(a.classList.contains('btn')||a.classList.contains('spotlight')?'#demo':''))
+  document.querySelectorAll('[data-ep]').forEach(a=>a.href='epersona/'+(en?'?lang=en':'')+'#demo')
   $('#name').innerHTML=tr('신무진 <span>Mujin Shin</span>','Mujin Shin <span>신무진</span>')
   $('#lang').textContent=tr('EN','KO')
   $('#lang').setAttribute('aria-label',tr('English','한국어'))
@@ -45,7 +45,7 @@ function media(p){
   return `<figure class="figure"><a href="${p.image}" target="_blank" rel="noopener"><img src="${p.image}" alt="${t(p.alt)}"></a><figcaption>${t(p.credit)}</figcaption></figure>`
 }
 function show(p){
-  const pdf=`Mujin-Shin-Portfolio.pdf?v=agents1#page=${p.page}`
+  const pdf=`Mujin-Shin-Portfolio.pdf?v=cv2026b#page=${p.page}`
   const github=p.github?link(p.github,svg('git')+'GitHub')+link(p.github+'/blob/main/bd3lm/adablock_analyze.py',tr('분석 코드','Analysis code')):''
   $('article').innerHTML=`<div class="metadata"><b>${p.org}</b><span>${t(p.date)}</span></div>
     <h2 id="detail">${t(p.name)}</h2><p class="subtitle" lang="en">${p.subtitle}</p>

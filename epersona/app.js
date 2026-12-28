@@ -128,6 +128,7 @@ function render() {
     <a class="back" href="../#epersona">Mujin Shin</a>
     <button id="language" aria-label="${t('Switch to English','한국어로 변경')}">${icon('globe')}${t('EN','한국어')}</button>
     <h1>E-Persona<span>${title}</span></h1>
+    <a class="award" href="https://www.lifenologylab.co.kr/project/project3_Prediction_3.php" target="_blank" rel="noopener">${t('삼성생명 라이프놀로지 랩 3기 최우수상 · 공식 프로젝트 보기','Samsung Life Insurance · Lifenology Lab 2026 · Top Excellence Award · Official project page')}</a>
     <div class="credits">${credits.map(([a,id])=>`<a title="${t('GitHub에서 기여 내역 보기','View contribution on GitHub')}" target="_blank" rel="noopener" href="${repo}/commit/${id}">${a}</a>`).join('')}</div>
     <p class="creditLabel">${t('프로젝트 기여자','Project Contributors')}</p>
     ${actionLinks}
