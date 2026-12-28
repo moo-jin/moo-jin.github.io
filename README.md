@@ -31,7 +31,7 @@ Spring 2025 · Team
 
 We compared three models’ judgments with human preferences across languages.
 
-[Portfolio, page 4](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=4)
+[Team P07 poster (PDF)](https://moo-jin.github.io/cs470/CS470-P07-LLM-as-a-Judge.pdf) · [Portfolio, page 4](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=4)
 
 ## Research Experience
 
