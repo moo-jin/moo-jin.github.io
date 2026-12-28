@@ -20,7 +20,7 @@ function card(p){
   return `<button class="card" data-project="${p.id}">${cover(p)}
     <div class="copy">${meta}<h3>${t(p.name)} ${arrow}</h3>
     <p>${t(p.summary)}</p>
-    ${p.lab?`<div class="byline">${tr('연구 인턴','Research intern')} · ${tr('지도교수','Advisor')} ${p.advisor}</div>`:`<div class="tags">${p.stack.split(' · ').slice(0,3).map(s=>`<span>${s}</span>`).join('')}</div>`}
+    <div class="tags">${p.stack.split(' · ').slice(0,3).map(s=>`<span>${s}</span>`).join('')}</div>
     </div></button>`
 }
 function render(){

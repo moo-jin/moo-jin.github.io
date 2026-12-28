@@ -1,18 +1,44 @@
 # Mujin Shin · 신무진
 
-[Homepage](https://moo-jin.github.io/) · [CV (English)](https://moo-jin.github.io/Mujin-Shin-CV.pdf?v=research2) · [Portfolio PDF (Korean)](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c) · [GitHub](https://github.com/moo-jin)
+[Homepage](https://moo-jin.github.io/) · [CV (English)](https://moo-jin.github.io/Mujin-Shin-CV.pdf?v=research3) · [Portfolio PDF (Korean)](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c) · [GitHub](https://github.com/moo-jin)
 
 KAIST · Electrical Engineering and Computer Science, double major
-I build agents that use past decisions to plan what to do next.
+Research interests · AI Agent, Efficient ML, VLA
 
-**[E-Persona](https://www.lifenologylab.co.kr/project/project3_Prediction_3.php)** · [Demo](https://moo-jin.github.io/epersona/?lang=en#demo) · [Implementation](https://github.com/moo-jin/Epersona/tree/mj_db)
+**[E-Persona](https://www.lifenologylab.co.kr/project/project3_Prediction_3.php)** · [Demo](https://moo-jin.github.io/epersona/?lang=en#demo) · [Code](https://github.com/moo-jin/Epersona)
 
-## Experience
+## Research Experience
 
-- **MLVLAB** · Research intern, Jan – Jul 2026. Implemented and evaluated adaptive block sizes for diffusion language models.
-- **RIRO Lab** · Research intern, Aug – Dec 2025. Built a robot demonstration pipeline and evaluated precision manipulation in Isaac Lab.
+- **[MLVLAB](https://mlv.kaist.ac.kr/)** · Research intern, Jan – Jul 2026 · Advisor Prof. Hyunwoo J. Kim
+- **[RIRO Lab](https://rirolab.kaist.ac.kr/)** · Research intern, Aug – Dec 2025 · Advisor Prof. Deahyung Park
 
-## Projects
+## Publications
+
+### [Hysteresis Parallel Decoding for Diffusion Large Language Models](https://moo-jin.github.io/hpd/)
+
+Sehyung Kim, **Mujin Shin**, Sanghyeok Lee, Jihwan Park, Sung-Sik Cho, Sungwook Choi, Hyunwoo J. Kim
+
+AAAI 2027 · Accepted · Second author · [Coauthor’s record](https://jihwanp.github.io/publication/2027-hysteresis-parallel-decoding) · [BibTeX](https://moo-jin.github.io/hpd/hpd.bib)
+
+## Research Projects
+
+### [MLVLAB · Adaptive Block Diffusion](https://moo-jin.github.io/#block-diffusion-llm)
+
+Jan – Mar 2026
+
+I used token confidence and punctuation to set block boundaries. This matched the 32-token baseline on GSM8K (54/60) and took one extra second per question.
+
+[Research code](https://github.com/moo-jin/block-diffusion-llm) · [Portfolio, page 5](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=5)
+
+### [RIRO Lab · Isaac Lab Pipeline for VLA Models](https://moo-jin.github.io/#rirolab-vla)
+
+Aug – Dec 2025
+
+I built an Isaac Lab pipeline to collect 50 peg-insertion demonstrations and fine-tune OpenVLA-7B. Contact sensors revealed when the robot used the rim to guide the peg.
+
+[Portfolio, page 6](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=6)
+
+## Selected Projects
 
 ### [E-Persona · Multi-agent simulation](https://www.lifenologylab.co.kr/project/project3_Prediction_3.php)
 
@@ -20,7 +46,7 @@ Jun – Aug 2026 · KAIST team of three
 
 **Top Excellence Award** · Samsung Life Insurance, Lifenology Lab, Cohort 3 · Sep 2026
 
-I built the initial simulator and web UI. I mapped company aliases to stable IDs, linked companies and events in a wiki, and built an offline viewer. In one HBM supply scenario, all eight company simulations were reused from the cache and 18 wiki pages were generated.
+I built the simulator and web UI for agents that model how companies respond to market events and to each other’s decisions.
 
 [Run report](https://github.com/moo-jin/Epersona/blob/mj_db/output/wiki-first-run-report.md) · [Portfolio, page 2](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=2)
 
@@ -56,34 +82,10 @@ I adapted prompts to each image to recognize expressions that combine emotions s
 
 [Portfolio, page 4](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=4)
 
-## Research
-
-### [Hysteresis Parallel Decoding for Diffusion Large Language Models](https://moo-jin.github.io/hpd/)
-
-Sehyung Kim, **Mujin Shin**, Sanghyeok Lee, Jihwan Park, Sung-Sik Cho, Sungwook Choi, Hyunwoo J. Kim
-
-AAAI 2027 · Accepted · Second author · [Coauthor’s record](https://jihwanp.github.io/publication/2027-hysteresis-parallel-decoding) · [BibTeX](https://moo-jin.github.io/hpd/hpd.bib)
-
-### [MLVLAB · Block Diffusion LLM](https://moo-jin.github.io/#block-diffusion-llm)
-
-Project dates, Jan – Mar 2026 · Advisor: Hyunwoo J. Kim
-
-I tested how adjusting block size at sentence boundaries affects accuracy and decoding time.
-
-[Research code](https://github.com/moo-jin/block-diffusion-llm) · [Portfolio, page 5](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=5)
-
-### [RIRO Lab · Precision manipulation with VLAs](https://moo-jin.github.io/#rirolab-vla)
-
-Aug – Dec 2025 · Research intern · Advisor: Deahyung Park
-
-I studied why a robot could bring a peg to a hole but still fail to insert it.
-
-[Portfolio, page 6](https://moo-jin.github.io/Mujin-Shin-Portfolio.pdf?v=cv2026c#page=6)
-
 ## Education
 
-KAIST · B.S. candidate, March 2020 – Present (June 2026 CV)
-Python · C · PyTorch
+KAIST · B.S. candidate, March 2020 – Present
+Python · C · JavaScript · PyTorch · OpenAI API · Pydantic · Whisper · ROS 2 · Isaac Lab
 
 ## Site
 

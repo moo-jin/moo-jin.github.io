@@ -9,10 +9,7 @@ const projects = [
       "2026.01 – 2026.03",
       "Jan – Mar 2026"
     ],
-    "name": [
-      "Block Diffusion LLM",
-      "Block Diffusion LLM"
-    ],
+    "name": "Adaptive Block Diffusion",
     "subtitle": "Adaptive block-size generation for diffusion language models",
     "image": "tokens.svg",
     "alt": [
@@ -22,8 +19,8 @@ const projects = [
     "stack": "Fast-dLLM v2 · AdaBlock · GSM8K",
     "page": 5,
     "summary": [
-      "한 번에 생성할 토큰 수를 문장 경계에 맞춰 바꾸면 정답률과 처리 시간이 어떻게 달라지는지 비교했습니다.",
-      "I tested how adjusting block size at sentence boundaries affects accuracy and decoding time."
+      "토큰의 예측 신뢰도와 문장부호로 블록 길이를 조절했습니다. GSM8K 60문항 중 고정 길이 방식과 같은 54개를 맞혔고, 문항당 평균 1초가 더 걸렸습니다.",
+      "I used token confidence and punctuation to set block boundaries. This matched the 32-token baseline on GSM8K (54/60) and took one extra second per question."
     ],
     "work": [
       "고정 길이 블록은 문장을 중간에서 끊기도 합니다. Fast-dLLM v2 7B에서 토큰의 예측 신뢰도를 먼저 살피고 마침표, 쉼표, 줄바꿈을 기준으로 경계를 고르는 방식을 실험했습니다. 32토큰 안에 경계가 없으면 블록 길이를 그대로 유지했습니다.",
@@ -64,12 +61,12 @@ const projects = [
     "lab": "https://rirolab.kaist.ac.kr/",
     "advisor": "Deahyung Park",
     "date": [
-      "2025.08 – 12",
+      "2025.08 – 2025.12",
       "Aug – Dec 2025"
     ],
     "name": [
-      "VLA 정밀 조작 평가",
-      "Precision manipulation with VLAs"
+      "Isaac Lab 기반 VLA 파이프라인",
+      "Isaac Lab Pipeline for VLA Models"
     ],
     "subtitle": "Isaac Lab data collection and vision-language-action evaluation",
     "stack": "Isaac Lab · OpenVLA-7B · Isaac Sim",
@@ -80,8 +77,8 @@ const projects = [
       "A simulated gripper aligning a peg with a hole"
     ],
     "summary": [
-      "로봇이 핀을 구멍 앞까지 가져간 뒤 삽입에 실패하는 원인을 입력 영상과 시연 데이터에서 찾았습니다.",
-      "I studied why a robot could bring a peg to a hole but still fail to insert it."
+      "Isaac Lab에서 핀 삽입 시연 50개를 수집하고 OpenVLA-7B를 미세 조정하는 파이프라인을 구축했습니다. 접촉 센서로 로봇이 핀을 구멍 가장자리에 밀어 정렬하는 경우를 구분했습니다.",
+      "I built an Isaac Lab pipeline to collect 50 peg-insertion demonstrations and fine-tune OpenVLA-7B. Contact sensors revealed when the robot used the rim to guide the peg."
     ],
     "work": [
       "Isaac Lab에서 로봇의 시연을 수집하고 VLA 모델의 학습과 평가를 연결했습니다. 시연 50개로 OpenVLA-7B를 미세 조정한 뒤 카메라가 작업대 전체를 보여 줄 때와 핀 주변을 확대해 보여 줄 때를 비교했습니다.",
